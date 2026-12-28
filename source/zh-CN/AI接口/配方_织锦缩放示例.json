@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "include_glb": false,
+  "looks": [
+    {
+      "name": "细菱霜花",
+      "default": {
+        "texture": {
+          "base": "./纹理/织锦_BaseColor.png",
+          "normal": "./纹理/织锦_NormalDX.png",
+          "roughness": "./纹理/织锦_Roughness.png"
+        },
+        "texture_scale": 0.25,
+        "texture_angle": 28,
+        "texture_strength": 0.64,
+        "patterns": [
+          {
+            "kind": "image",
+            "image": "./纹理/花纹.png",
+            "effect": "foil",
+            "x": 0.46,
+            "y": 0.24,
+            "size": 0.094,
+            "rotation": 0,
+            "opacity": 0.9,
+            "tile": true
+          }
+        ],
+        "preset": "silk"
+      }
+    },
+    {
+      "name": "大菱霜花",
+      "default": {
+        "texture": {
+          "base": "./纹理/织锦_BaseColor.png",
+          "normal": "./纹理/织锦_NormalDX.png",
+          "roughness": "./纹理/织锦_Roughness.png"
+        },
+        "texture_scale": 0.75,
+        "texture_angle": 28,
+        "texture_strength": 0.64,
+        "patterns": [
+          {
+            "kind": "image",
+            "image": "./纹理/花纹.png",
+            "effect": "foil",
+            "x": 0.46,
+            "y": 0.24,
+            "size": 0.094,
+            "rotation": 0,
+            "opacity": 0.9,
+            "tile": true
+          }
+        ],
+        "preset": "silk"
+      }
+    }
+  ]
+}

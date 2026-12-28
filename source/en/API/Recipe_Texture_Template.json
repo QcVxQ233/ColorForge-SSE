@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "include_glb": false,
+  "looks": [
+    {
+      "name": "Embroidered Silk",
+      "default": {
+        "preset": "silk"
+      },
+      "overrides": {
+        "REPLACE_WITH_MESH_ID": {
+          "texture": {
+            "base": "./Textures/Brocade_BaseColor.png",
+            "normal": "./Textures/Brocade_NormalDX.png",
+            "roughness": "./Textures/Brocade_Roughness.png"
+          },
+          "texture_scale": 0.25,
+          "texture_angle": 15.0,
+          "texture_strength": 0.86,
+          "patterns": [
+            {
+              "kind": "image",
+              "image": "./Textures/Motif.png",
+              "effect": "stitch",
+              "x": 0.46,
+              "y": 0.24,
+              "size": 0.165,
+              "rotation": -30,
+              "opacity": 0.9
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

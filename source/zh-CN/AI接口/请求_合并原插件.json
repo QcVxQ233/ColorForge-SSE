@@ -1,0 +1,11 @@
+{
+  "action": "build",
+  "mod": "D:/示例/服装Mod",
+  "output": "D:/示例/输出",
+  "recipe": "配方_三种布料.json",
+  "resolution": 2048,
+  "bundle_meshes": true,
+  "archive_bs": true,
+  "sam": true,
+  "plugin_mode": "merge"
+}

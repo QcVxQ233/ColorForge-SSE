@@ -1,0 +1,12 @@
+ColorForge SSE 0.2   ·   组件与许可
+
+本地个人工具。首页服装图来自用户已有的 [QH] Velour Eclipse 项目。图片、装备和商标归各自权利人所有。如需公开分发，请先确认相应素材授权。
+
+此版本使用 Qt 6、Qt for Python (PySide6 Essentials) 和 Shiboken6 6.12.1。相关库由 The Qt Company Ltd. 与贡献者提供，依 GNU LGPL v3 使用。目录内附 LGPL-3.0.txt 和 GPL-3.0.txt。界面通过独立 DLL 和 Python 扩展动态加载这些库，保留其替换能力。可按许可证修改、重新链接并为调试这些修改进行逆向工程。项目不附带任何额外限制。Qt 及其相关组件按原样提供，不提供任何保证。
+对应版本的上游源代码和说明可在下列位置查找。
+https://download.qt.io/archive/qt/6.12/6.12.1/
+https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.1-src/
+https://code.qt.io/cgit/pyside/pyside-setup.git/
+https://doc.qt.io/qt-6/licenses-used-in-qt.html
+
+Python、Pillow、NumPy、LZ4、DracoPy、ispc_texcomp 及 PyInstaller 等随附组件保留各自的许可与声明，详见同目录各文件。Microsoft 的 Windows 运行时库归 Microsoft 所有。Skyrim、BodySlide、MO2、xEdit、SAM 和依赖的服装 Mod 由使用者另行提供，不在程序内捆绑。

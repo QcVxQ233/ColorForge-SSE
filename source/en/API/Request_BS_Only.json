@@ -1,0 +1,7 @@
+{
+  "action": "build",
+  "mod": "D:/Example/OutfitMod",
+  "output": "D:/Example/Output",
+  "bs_only": true,
+  "archive_bs": true
+}

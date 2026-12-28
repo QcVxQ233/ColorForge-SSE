@@ -1,0 +1,41 @@
+﻿ColorForge SSE 0.2    /    Build the English edition on Windows x64
+
+Use 64-bit CPython 3.12. In PowerShell, open the source directory and run
+
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe cli.py doctor
+.\.venv\Scripts\python.exe gui.py
+
+Keep resources\paths.json empty in distributable packages. To build meshes, set BODYSLIDE_EXE to the absolute path of your own trusted BodySlide x64.exe or choose it in Project settings. BodySlide and the game are separate dependencies.
+
+Regression tests with temporary inputs
+
+.\.venv\Scripts\python.exe tests\regression.py
+.\.venv\Scripts\python.exe tests\materials.py
+.\.venv\Scripts\python.exe tests\selection.py
+.\.venv\Scripts\python.exe tests\compatibility.py
+.\.venv\Scripts\python.exe tests\edge_formats.py
+.\.venv\Scripts\python.exe tests\plugin_merge.py
+
+The archive checks require the standard Windows tar.exe. The plugin tests cover reserved and deleted records, free IDs, rejection of invalid sources, preservation of localized names and descriptions, language table isolation, changed inputs and byte-level restoration. Some fixtures use Chinese paths and names to test Unicode support.
+
+Desktop smoke tests use the Qt offscreen platform. Supply your own matching outfit mod and GLB. Use a dedicated temporary output directory. Add --scan to gui_smoke.py to test only analysis and assignment.
+
+.\.venv\Scripts\python.exe tests\gui_smoke.py ".\test-output" "D:\Example\Outfit.zip" "D:\Example\Outfit.glb"
+.\.venv\Scripts\python.exe tests\diy_smoke.py ".\test-diy" "D:\Example\OutfitMod"
+
+Package both executables
+
+.\.venv\Scripts\python.exe -m PyInstaller --distpath .\dist --workpath .\build ColorForge.spec
+Copy-Item -LiteralPath 'User Guide.txt' -Destination .\dist\ColorForge\
+Copy-Item -LiteralPath licenses -Destination .\dist\ColorForge\ -Recurse
+Copy-Item -LiteralPath API -Destination .\dist\ColorForge\ -Recurse
+.\dist\ColorForge\ColorForgeCLI.exe doctor
+.\dist\ColorForge\ColorForge.exe --check-ui
+
+The GUI and command-line executables share _internal. ColorForge.spec collects Qt, the sample renders, the application icon and Draco dependencies. Keep the license folder with the binaries.
+
+Source map
+
+gui.py and the qt_ modules implement the desktop screens, material editor and viewport. The studio package contains the shared engine. project.py handles analysis and saved mappings. files.py, nif.py, tes.py and scene.py read the input formats. looks.py, fabric.py, patterns.py and paint.py implement material recipes. maptools.py packs PBR channels. convert.py redirects compatible shaders. bs.py and sam.py manage their respective resource sets. build.py packages and verifies outputs. merge.py indexes the original plugin, allocates FormIDs, extends language tables and checks the preserved bytes. api.py implements local JSON and MCP operations.

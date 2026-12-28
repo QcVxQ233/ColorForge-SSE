@@ -1,0 +1,8 @@
+{
+  "action": "preview",
+  "mod": "D:/Example/OutfitMod",
+  "output": "D:/Example/Output",
+  "recipe": "Recipe_Three_Fabrics.json",
+  "resolution": 512,
+  "original": true
+}

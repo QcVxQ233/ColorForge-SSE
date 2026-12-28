@@ -1,0 +1,8 @@
+{
+  "action": "preview",
+  "mod": "D:/示例/服装Mod",
+  "output": "D:/示例/输出",
+  "recipe": "配方_三种布料.json",
+  "resolution": 512,
+  "original": true
+}

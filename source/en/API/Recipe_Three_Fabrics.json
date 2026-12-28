@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "pbr_mode": "auto",
+  "include_glb": false,
+  "looks": [
+    {
+      "name": "Misty Blue Silk",
+      "default": {
+        "color": "#486799",
+        "preset": "silk",
+        "strength": 0.95,
+        "detail": 0.85
+      }
+    },
+    {
+      "name": "Plum Velvet",
+      "default": {
+        "color": "#632D5D",
+        "preset": "velvet",
+        "roughness": 0.58,
+        "grain": 0.46
+      }
+    },
+    {
+      "name": "Celadon Brocade",
+      "default": {
+        "color": "#164D53",
+        "preset": "satin",
+        "patterns": [
+          {
+            "kind": "diamond",
+            "tile": true,
+            "effect": "stitch",
+            "size": 0.055,
+            "opacity": 0.4,
+            "color": "#8EC1BB"
+          }
+        ]
+      }
+    }
+  ]
+}

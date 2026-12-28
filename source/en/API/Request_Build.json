@@ -1,0 +1,10 @@
+{
+  "action": "build",
+  "mod": "D:/Example/OutfitMod",
+  "output": "D:/Example/Output",
+  "recipe": "Recipe_Three_Fabrics.json",
+  "resolution": 2048,
+  "bundle_meshes": true,
+  "archive_bs": true,
+  "sam": true
+}

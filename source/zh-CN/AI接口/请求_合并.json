@@ -1,0 +1,14 @@
+{
+  "action": "pbr_pack",
+  "maps": {
+    "roughness": "D:/示例/粗糙度.png",
+    "ao": "D:/示例/AO.png"
+  },
+  "values": {
+    "metallic": 0,
+    "specular": 0.55
+  },
+  "output": "D:/示例/输出",
+  "packing": "rmaos",
+  "dds": true
+}

@@ -1,0 +1,13 @@
+{
+  "action": "pbr_surface",
+  "source": "D:/示例/布料.png",
+  "style": {
+    "preset": "silk",
+    "grain": 0.26,
+    "texture_scale": 1.4,
+    "normal_strength": 0.93
+  },
+  "resolution": 4096,
+  "dds": true,
+  "output": "D:/示例/输出"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "pbr_split",
+  "source": "D:/示例/布料_rmaos.dds",
+  "output": "D:/示例/输出",
+  "packing": "rmaos"
+}

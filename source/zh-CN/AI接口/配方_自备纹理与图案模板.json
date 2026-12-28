@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "include_glb": false,
+  "looks": [
+    {
+      "name": "刺绣与丝绸",
+      "default": {
+        "preset": "silk"
+      },
+      "overrides": {
+        "请替换为目标网格ID": {
+          "texture": {
+            "base": "./纹理/织锦_BaseColor.png",
+            "normal": "./纹理/织锦_NormalDX.png",
+            "roughness": "./纹理/织锦_Roughness.png"
+          },
+          "texture_scale": 0.25,
+          "texture_angle": 15.0,
+          "texture_strength": 0.86,
+          "patterns": [
+            {
+              "kind": "image",
+              "image": "./纹理/花纹.png",
+              "effect": "stitch",
+              "x": 0.46,
+              "y": 0.24,
+              "size": 0.165,
+              "rotation": -30,
+              "opacity": 0.9
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

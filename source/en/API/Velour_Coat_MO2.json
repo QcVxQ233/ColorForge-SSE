@@ -1,0 +1,263 @@
+{
+  "schema": 1,
+  "pbr_mode": "auto",
+  "include_glb": false,
+  "exclude": [
+    "a0200080A",
+    "a0200080C",
+    "a0200080D",
+    "a0200080E",
+    "a0200080F",
+    "a02000810",
+    "a02000811",
+    "a02000812",
+    "a02000813",
+    "a02000B50"
+  ],
+  "looks": [
+    {
+      "name": "Moonlit Linen",
+      "overrides": {
+        "VelourEclipseCOuter": {
+          "color": "#205771",
+          "strength": 1.0,
+          "detail": 0.8,
+          "preset": "linen",
+          "roughness": 0.87,
+          "grain": 0.92,
+          "texture_scale": 1.35,
+          "normal_strength": 1.12
+        },
+        "VelourEclipseMOuter": {
+          "preset": "gold",
+          "color": "#DFB267",
+          "specular_color": "#FFE4BE",
+          "reflection": 1.1,
+          "specular": 1.19,
+          "roughness": 0.28
+        },
+        "VelourEclipseMOuterBelt": {
+          "preset": "gold",
+          "color": "#DFB267",
+          "specular_color": "#FFE4BE",
+          "reflection": 1.1,
+          "specular": 1.19,
+          "roughness": 0.28
+        },
+        "VelourEclipseBOuterBelt": {
+          "preset": "leather",
+          "color": "#162333",
+          "roughness": 0.52
+        }
+      }
+    },
+    {
+      "name": "Moonlit Silk",
+      "overrides": {
+        "VelourEclipseCOuter": {
+          "color": "#205771",
+          "strength": 1.0,
+          "detail": 0.8,
+          "preset": "silk",
+          "metallic": 0.0,
+          "roughness": 0.235,
+          "specular": 1.68,
+          "grain": 0.08,
+          "normal_strength": 0.68
+        },
+        "VelourEclipseMOuter": {
+          "preset": "gold",
+          "color": "#DFB267",
+          "specular_color": "#FFE4BE",
+          "reflection": 1.1,
+          "specular": 1.19,
+          "roughness": 0.28
+        },
+        "VelourEclipseMOuterBelt": {
+          "preset": "gold",
+          "color": "#DFB267",
+          "specular_color": "#FFE4BE",
+          "reflection": 1.1,
+          "specular": 1.19,
+          "roughness": 0.28
+        },
+        "VelourEclipseBOuterBelt": {
+          "preset": "leather",
+          "color": "#162333",
+          "roughness": 0.52
+        }
+      }
+    },
+    {
+      "name": "Golden Lotus Brocade",
+      "overrides": {
+        "VelourEclipseCOuter": {
+          "color": "#205771",
+          "strength": 1.0,
+          "detail": 0.8,
+          "preset": "silk",
+          "metallic": 0.0,
+          "roughness": 0.235,
+          "specular": 1.68,
+          "grain": 0.08,
+          "normal_strength": 0.68,
+          "patterns": [
+            {
+              "kind": "diamond",
+              "size": 0.048,
+              "x": 0.5,
+              "y": 0.5,
+              "aspect": 1.45,
+              "opacity": 0.105,
+              "color": "#76D5D9",
+              "effect": "ink",
+              "tile": true,
+              "rotation": 0
+            },
+            {
+              "kind": "lotus",
+              "size": 0.068,
+              "x": 0.37972,
+              "y": 0.9305,
+              "color": "#FFCF79",
+              "effect": "foil",
+              "opacity": 0.95,
+              "rotation": -24.4
+            },
+            {
+              "kind": "lotus",
+              "size": 0.068,
+              "x": 0.60809,
+              "y": 0.91594,
+              "color": "#FFCF79",
+              "effect": "foil",
+              "opacity": 0.95,
+              "rotation": 30.3
+            },
+            {
+              "kind": "star",
+              "size": 0.029,
+              "x": 0.3298,
+              "y": 0.71329,
+              "color": "#FFCF79",
+              "effect": "foil",
+              "opacity": 0.95,
+              "rotation": -81.0
+            },
+            {
+              "kind": "star",
+              "size": 0.029,
+              "x": 0.67059,
+              "y": 0.74057,
+              "color": "#FFCF79",
+              "effect": "foil",
+              "opacity": 0.95,
+              "rotation": 74.5
+            },
+            {
+              "kind": "lotus",
+              "size": 0.058,
+              "x": 0.48718,
+              "y": 0.12641,
+              "color": "#FFCF79",
+              "effect": "foil",
+              "opacity": 0.95,
+              "rotation": 143.6
+            },
+            {
+              "kind": "lotus",
+              "size": 0.058,
+              "x": 0.12033,
+              "y": 0.52599,
+              "color": "#FFCF79",
+              "effect": "foil",
+              "opacity": 0.95,
+              "rotation": 44.6
+            },
+            {
+              "kind": "lotus",
+              "size": 0.073,
+              "x": 0.86109,
+              "y": 0.17449,
+              "color": "#FFCF79",
+              "effect": "foil",
+              "opacity": 0.95,
+              "rotation": -154.8
+            },
+            {
+              "kind": "lotus",
+              "size": 0.073,
+              "x": 0.47595,
+              "y": 0.48717,
+              "color": "#FFCF79",
+              "effect": "foil",
+              "opacity": 0.95,
+              "rotation": -21.0
+            },
+            {
+              "kind": "lotus",
+              "size": 0.074,
+              "x": 0.39965,
+              "y": 0.26267,
+              "color": "#FFCF79",
+              "effect": "foil",
+              "opacity": 0.95,
+              "rotation": -20.5
+            },
+            {
+              "kind": "lotus",
+              "size": 0.074,
+              "x": 0.77086,
+              "y": 0.39245,
+              "color": "#FFCF79",
+              "effect": "foil",
+              "opacity": 0.95,
+              "rotation": -154.1
+            },
+            {
+              "kind": "star",
+              "size": 0.043,
+              "x": 0.72041,
+              "y": 0.91081,
+              "color": "#FFCF79",
+              "effect": "foil",
+              "opacity": 0.95,
+              "rotation": -42.0
+            },
+            {
+              "kind": "star",
+              "size": 0.043,
+              "x": 0.25552,
+              "y": 0.90134,
+              "color": "#FFCF79",
+              "effect": "foil",
+              "opacity": 0.95,
+              "rotation": 34.7
+            }
+          ]
+        },
+        "VelourEclipseMOuter": {
+          "preset": "gold",
+          "color": "#DFB267",
+          "specular_color": "#FFE4BE",
+          "reflection": 1.1,
+          "specular": 1.19,
+          "roughness": 0.28
+        },
+        "VelourEclipseMOuterBelt": {
+          "preset": "gold",
+          "color": "#DFB267",
+          "specular_color": "#FFE4BE",
+          "reflection": 1.1,
+          "specular": 1.19,
+          "roughness": 0.28
+        },
+        "VelourEclipseBOuterBelt": {
+          "preset": "leather",
+          "color": "#162333",
+          "roughness": 0.52
+        }
+      }
+    }
+  ]
+}

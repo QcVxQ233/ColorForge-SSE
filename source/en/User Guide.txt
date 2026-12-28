@@ -1,0 +1,120 @@
+﻿ColorForge SSE 0.2    /    Outfit Color Studio
+Windows x64     •     Skyrim Special Edition and Anniversary Edition
+
+01    Choose a starting point
+
+Open ColorForge.exe with its _internal folder in place. The gear icon opens Project settings. The log and help buttons are beside it. The tool works locally and exports to a separate folder. You choose when to install the results.
+
+To design from scratch, select one complete outfit mod and click Customize. The first design is white with the original shading and transparency. Select a mesh, adjust it and click Apply. Duplicate copies an existing color into an editable design. New starts in white. The menu on the Colors page also offers Start from the original mod.
+
+To import existing colors, add matching GLB or glTF files with the mod and click Analyze. The tool reads the available variants from the files. The count can vary. It recognizes material variants, multiple scenes and certain mesh or material groups. An unrelated model with different UVs may require manual assignments. Select Materials to review candidates, compare the original and proposed textures, flip V if necessary and apply a choice to one shape or others using its base texture. Click Save changes.
+
+Click a color to preview it. Check its box to export it. A checkmark and the current preview can point to different designs. Colors already present or likely to be duplicates may start unchecked. Check them explicitly if you want another item set. Use Parts to select the items common to the batch.
+
+02    Inputs and setup
+
+Use an installed mod folder, a ZIP or a plugin with its resources beside it. Windows tar.exe handles supported 7Z and RAR files. Extract encrypted, split or unusual archives first. A configured folder is best for a FOMOD with multiple choices. Common BSA 104 and 105 archives with filename tables can be read in a temporary folder.
+
+The mod needs wearable armor records and armor addons, base textures and either BodySlide source projects or wearable NIFs. Only the chosen input is visible. If several mods provide resources, assemble a separate working copy in the correct overwrite order. Keep the original files intact.
+
+When multiple plugins are present, specify the filename or relative path under Project settings → Advanced → Outfit plugin. If the root has a single primary plugin and only same-stem alternatives with a different extension in subfolders, ColorForge can choose the root version. Check the log.
+
+For a separate body patch such as UBE, choose the patch and keep its outfit master in the same folder. Overrides with local ARMA records can reference the verified outfit master. Other bodies and races keep their original appearance. A mesh with the same name in another body folder is not substituted. Older BS83 meshes need conversion on a private copy to Skyrim SE or AE BS100 before use.
+
+Set a trusted BodySlide x64.exe under Project settings → BodySlide. The portable ZIP contains no personal paths. You can also set BODYSLIDE_EXE. A preset XML is optional. A file containing multiple presets uses its first entry. Skip rebuild works only if the mod already has valid wearable meshes. It cannot use a new preset or include a fresh set of built meshes.
+
+Choose a normal working folder outside the source mod, active MO2 folders and game Data. Each run creates a new subfolder. Check designs at 256 or 512 pixels first. A large 4K or 8K batch requires additional memory, disk space and time.
+
+03    Select and preview
+
+Use a parent item in the parts list to edit its meshes together. Expand it to edit fabric, trim, clasps or boots separately. Click the model to select a visible shape. Ctrl+click selects more items. Shift selects a range in the list. Copy and Paste transfer the complete style. Restore clears adjustments for the selection. Ctrl+Z undoes an edit and Ctrl+Y redoes it.
+
+Outline shows the selection in orange with a white edge. Other parts turn gray at 42% of their original opacity and remain selectable. Turn Outline off for a full-color view. Solo isolates a hidden layer or another body option. Double-click a mesh in the list to toggle it. When male and female models are available, both are kept even though the full preview usually shows just one.
+
+Use Front, Back and UV to inspect the same design. Scroll to zoom, drag to pan and double-click to reset. Compare with Original. Inspect Shaded, Base color, Normal, RMAOS and Emission channels and change the light angle. On the main preview, use the arrow keys for colors, Space for front and back, O for the original and 0 to reset. Selection outlines and fading never appear in the exported textures, plugin or comparison renders.
+
+04    Color and material
+
+Color accepts palette swatches, RGB and #RRGGBB. Pick samples the underlying base color without preview lighting or outline effects. The plus button saves a favorite locally. Recent colors belong to the current session. Tint amount controls the blend with the source color. Shading preserves folds and highlights. Remove tint leaves material and pattern adjustments in place.
+
+The Material tab has 16 presets covering fabrics, leather, metals and finishes. A new preset resets its fine adjustments. For example, choose Silk instead of Linen and reduce Detail. If coarse fibers are baked into the source, import a smooth silk texture as well.
+
+Adjust Metallic, Roughness, Specular and Reflection. Specular and Reflection reach 200%. On True PBR metals, reflected color depends on the base color and roughness. Standard shaders approximate gloss with normal map alpha and available environment masks. Visible highlights depend on the NIF flags. Choose a separate highlight tint or glow color if needed. Clear overrides returns to the selected preset.
+
+05    Texture imports and scaling
+
+Drop in a base image or choose Import to select multiple matching maps. Supported formats include PNG, DDS, TGA, WebP, JPEG, BMP and TIFF. Recognized names include BaseColor, Albedo, NormalDX, NormalGL, Roughness, Metallic, AO, Specular, Emissive, RMAOS and ORM. Channels lets you assign ambiguous files individually. Choose either RMAOS or ORM per set.
+
+Try API\Recipe_Brocade_Scale.json to compare the same fabric at 25% and 75%. The three Brocade files in API\Textures form a material set. Import Motif.png separately on the Pattern tab.
+
+Importing a base map initially sets Tint amount to zero to show the new fabric color. Increase the tint again to recolor it. Scale ranges from 5% to 800%. At 50% the texture repeats about twice along each UV direction. At 200% it appears twice as large. Rotation ranges from −180° to 180°. Strength controls the blend with the source. Imported maps scale and rotate together. OpenGL normals flips the green channel for DirectX.
+
+Without imported images, you can change built-in grain or turn on Tile source image. Tiling a full atlas can displace edges and seams. Inspect the UV layout. Replace maps and mask uses the original full UV layout, independently of tile scale. A local mask makes white areas editable, black areas unchanged and gray areas partially affected. Alpha edges are preserved, subject to small BC7 compression differences.
+
+06    Patterns
+
+Choose one of the 12 motifs or import a transparent PNG. Select the layer and enable Place on model. Click the selected mesh or drag the crosshair in UV view. Adjust position, size, height ratio, rotation, opacity and tiling. The position controls map 0–1000 to a normalized UV range of 0–1 with the origin at top left. Changing material texture scale leaves the motif in place.
+
+Each mesh supports up to 32 layers. Duplicate, hide, reorder or remove layers. When several meshes have different layer counts, batch edits align layers from the top. Print changes color. Foil changes reflectivity. Stitch adds relief. Emission writes a glow map. Imported artwork retains its colors unless tinted. Original restores those colors.
+
+Shared or mirrored UV regions repeat the same image. A seam may cut a motif. Use the UV view, Solo and a mask to check placement.
+
+07    PBR maps and shader conversion
+
+The PBR maps button works without an outfit. Split writes grayscale PNGs. Pack combines single-channel images or constants. Create material accepts a base texture with optional normal, packed and emission maps. The output includes channels.json. Each operation uses a new folder.
+
+RMAOS uses R for roughness, G for metallic, B for ambient occlusion and A for dielectric specular. ORM uses R for occlusion, G for roughness and B for metallic. Data channels are linear. Alpha in a packed map is a data channel. The DDS files use BC7_UNORM for data and BC7_UNORM_SRGB for base and emission, with mipmaps. PNG intermediates are lossless. BC7 compression is lossy. Resolution caps the long edge and does not add detail to a small source.
+
+The default is Original shaders. True PBR applies compatible conversions to the entire batch and requires Community Shaders with True PBR in game. Converted or newly emissive surfaces may need separate shared NIFs and BS projects. Keep these files with the output. Special shaders, model-space normals and uncertain matches can be retained or flagged. Supplied material maps are preferable to estimated channels.
+
+For PBRNifPatcher, explicit JSON paths such as texture, rename, slot1, slot2 and slot6 can resolve placeholder DDS files. Supported assignments use separate shared True PBR meshes. Check warnings for skipped shapes. Complex runtime filters, displacement, fuzz and live switching are outside this conversion.
+
+08    Save or move a project
+
+The Colors menu offers Save colors and mappings, Save project with imported files, and Load mappings or an AI recipe. A mapping JSON keeps selection, names, exclusions, manual matches, material parameters and layers. A standalone mapping references external files at their current paths. A portable project copies the external textures and artwork into its Textures subfolder. Move that folder with Mapping.json. Keep the original mod and GLB files separately.
+
+Analyze the same inputs again and load the mapping. A mismatched plugin hash or mesh layout blocks the operation to avoid applying edits to the wrong parts. Loading a recipe replaces the current custom designs. Save the current project first. For recipes shared between editions, use stable part and mesh IDs.
+
+The English edition uses the author's English item names when the selected localized plugin supplies them. It keeps names in other languages where no English entry is available. An embedded name, GLB label or custom color name remains as supplied. New item names in a merged copy use the names shown at build time in all supplied STRINGS tables. Existing entries remain unchanged.
+
+09    Export and use in MO2
+
+Choose the mode directly above the build button.
+
+Separate patch creates an additional ESP with the source plugin as a master. Load it after the source. Up to 2,048 new records in the conservative light range use an ESL flag. Larger outputs use a regular ESP. Each ARMO, ARMA and TXST costs a record. The number of colors alone cannot determine the cost.
+
+Merge into a copy writes a package ending in _Merged.zip with exactly one same-name copy of the selected ESP or ESL. Existing records, FormIDs, master order and flags are preserved. New items and material assignments go into that copy. Textures, required models and shared BS data remain in their game folders. The optional SAM layer package is separate. The program writes only to its output folder.
+
+Keep the original mod active for all other resources. Let the merged package overwrite it in the MO2 left pane. Keep the original plugin in its existing load position on the right. No extra plugin slot is needed. Disable separate patches and earlier merged copies for the same colors. To restore the source plugin, disable the merged package. Rebuild after a source update. Other same-name plugin or translation overrides may affect the result.
+
+For light plugins the merge uses only free IDs between 0x800 and 0xFFF. IDs in deleted or nested records are reserved. When space runs out, choose fewer colors or parts, or use a separate patch. The program keeps the original ESL flag. It does not renumber existing items. Damaged sources, out-of-range local IDs, missing language tables and ambiguous groups block merging. Use a separate patch for ESM files.
+
+Merged plugins are verified by removing the added records in memory, restoring the original header counters and group sizes, then comparing the resulting SHA-256 with the source. BuildReport.json records the result. Localized plugins retain their previous entries. New names use the supplied design names in the corresponding STRINGS files. A change to a read language table or plugin requires another scan.
+
+Select all colors you want to keep each time you build from the original. Switching from a patch to a merge or changing a batch can change newly allocated FormIDs. Unequip earlier items, back up saves and test with a clean save first.
+
+10    Output files and game checks
+
+Install the 01_MO2_… package only when ready. Read Installation and Items.txt, BuildReport.json and any notes. The SAM package is optional and requires RaceMenu and Screen Archer Menu. Existing dye definitions for the same paths are retained. No extra SAM archive is written when there are no new paths.
+
+Place the main package after the original mod in the left pane of MO2. Keep the original and its dependencies, including any required body sliders. Patch, merged and BS-only packages all include the group XML in SliderGroups, the selected OSP projects in SliderSets and their local source files in ShapeData (NIF and any required OSD or BSD files). These folders are under CalienteTools\BodySlide. Both Back up BS projects and Include built meshes are optional. The main package includes the projects even with both options off. Leave Shared_BS_Backup_Only.zip uninstalled.
+
+Start BodySlide through MO2, filter by the CF_…_Shared group, choose a preset and batch build once for all colors. Consider Build Morphs. Each wearable mesh has its own project and all colors share its output. If zaps remove shapes or change the mesh order, regenerate the package with that preset.
+
+If an older export has only SliderGroups, open the complete source mod in ColorForge SSE 0.2, load your saved mappings or recipe if needed, and export again. Replace the old package with the new main ZIP. Restart BodySlide if it was open.
+
+Clear every color to export shared BodySlide data only. No new items, plugin or SAM package will be created. Recovered projects use the current meshes as a base and cannot reconstruct the author’s exact zaps or slider logic. Check the report for missed weight pairs, missing source textures or external body dependencies.
+
+Find added items using an item browser under the plugin named in the output guide. Crafting, shops, drops and scripts are not extended. External ground, inventory or first-person models may keep their original appearance. Scripts that check specific IDs need in-game testing.
+
+The renderer omits bodies, collision helpers and mutually exclusive alternatives. Check in-game appearance at weights 0, 50 and 100, inventory models, transparency, physics, light response and SAM save persistence. Offline checks cannot verify these effects or conflicts in a particular load order.
+
+11    Local tools
+
+In PowerShell, open the ColorForge folder and run
+
+.\ColorForgeCLI.exe doctor
+.\ColorForgeCLI.exe --help
+.\ColorForgeCLI.exe ai --request ".\API\Request_Inspect.json"
+
+Edit example paths first. API\API Guide.txt covers JSON, MCP, recipes and command-line exports.

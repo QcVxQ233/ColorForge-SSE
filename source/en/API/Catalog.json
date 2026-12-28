@@ -1,0 +1,306 @@
+{
+  "version": "0.2",
+  "operations": {
+    "catalog": "List material presets, texture channels, pattern effects and parameter ranges. No input files required.",
+    "inspect": "Analyze an isolated copy of a mod. Return part and mesh IDs, available colors, materials and optional pattern anchors.",
+    "preview": "Render local front and back previews with optional isolation, outlines and UV anchors. Save only previews and settings.",
+    "build": "Export a separate patch or a merged ESP or ESL copy with a shared set of BodySlide projects. Use a new output folder.",
+    "pbr_split": "Split RMAOS or ORM into lossless grayscale PNG files.",
+    "pbr_pack": "Pack PNGs, DDS files or constants into RMAOS or ORM. Save linear BC7 and PNG files.",
+    "pbr_surface": "Create material PNGs and DDS files from a base image with optional normals, packed maps, patterns and textures."
+  },
+  "plugin_modes": {
+    "patch": "Separate patch",
+    "merge": "Merged copy with the original ESP or ESL filename"
+  },
+  "pbr_modes": {
+    "auto": "Original shader",
+    "convert": "Convert compatible standard materials to True PBR"
+  },
+  "presets": {
+    "original": {
+      "name": "Original",
+      "roughness": null,
+      "metallic": null,
+      "specular": 1.0,
+      "grain": 0.0,
+      "tint": null
+    },
+    "linen": {
+      "name": "Linen",
+      "roughness": 0.84,
+      "metallic": 0.0,
+      "specular": 0.46,
+      "grain": 0.88,
+      "tint": "#C2A782"
+    },
+    "cotton": {
+      "name": "Cotton",
+      "roughness": 0.72,
+      "metallic": 0.0,
+      "specular": 0.63,
+      "grain": 0.38,
+      "tint": "#E9E4D9"
+    },
+    "silk": {
+      "name": "Silk",
+      "roughness": 0.265,
+      "metallic": 0.055,
+      "specular": 1.36,
+      "grain": 0.12,
+      "tint": "#E7D3FC"
+    },
+    "velvet": {
+      "name": "Velvet",
+      "roughness": 0.59,
+      "metallic": 0.025,
+      "specular": 1.12,
+      "grain": 0.54,
+      "tint": "#6B355D"
+    },
+    "leather": {
+      "name": "Leather",
+      "roughness": 0.44,
+      "metallic": 0.015,
+      "specular": 0.9,
+      "grain": 0.67,
+      "tint": "#7D4937"
+    },
+    "patent": {
+      "name": "Patent leather",
+      "roughness": 0.155,
+      "metallic": 0.035,
+      "specular": 1.48,
+      "grain": 0.18,
+      "tint": "#282333"
+    },
+    "metal": {
+      "name": "Metal",
+      "roughness": 0.285,
+      "metallic": 0.96,
+      "specular": 1.0,
+      "grain": 0.09,
+      "tint": "#A7B2C4"
+    },
+    "gold": {
+      "name": "Gold",
+      "roughness": 0.235,
+      "metallic": 0.97,
+      "specular": 1.1,
+      "grain": 0.07,
+      "tint": "#F5BE5F"
+    },
+    "silver": {
+      "name": "Silver",
+      "roughness": 0.175,
+      "metallic": 0.99,
+      "specular": 1.12,
+      "grain": 0.04,
+      "tint": "#DDE5F2"
+    },
+    "rose_gold": {
+      "name": "Rose gold",
+      "roughness": 0.24,
+      "metallic": 0.94,
+      "specular": 1.06,
+      "grain": 0.08,
+      "tint": "#F0B2A2"
+    },
+    "bronze": {
+      "name": "Brass",
+      "roughness": 0.395,
+      "metallic": 0.88,
+      "specular": 0.96,
+      "grain": 0.15,
+      "tint": "#C89746"
+    },
+    "steel": {
+      "name": "Black steel",
+      "roughness": 0.36,
+      "metallic": 0.93,
+      "specular": 1.09,
+      "grain": 0.16,
+      "tint": "#555B68"
+    },
+    "matte": {
+      "name": "Matte",
+      "roughness": 0.92,
+      "metallic": 0.0,
+      "specular": 0.4,
+      "grain": 0.0,
+      "tint": null
+    },
+    "satin": {
+      "name": "Satin",
+      "roughness": 0.425,
+      "metallic": 0.02,
+      "specular": 0.99,
+      "grain": 0.035,
+      "tint": null
+    },
+    "mirror": {
+      "name": "Mirror",
+      "roughness": 0.085,
+      "metallic": 1.0,
+      "specular": 1.12,
+      "grain": 0.0,
+      "tint": "#EBEFF5"
+    }
+  },
+  "ranges": {
+    "strength": [
+      0,
+      1
+    ],
+    "detail": [
+      0,
+      1
+    ],
+    "roughness": [
+      0,
+      1
+    ],
+    "metallic": [
+      0,
+      1
+    ],
+    "ao": [
+      0,
+      1
+    ],
+    "specular": [
+      0,
+      2
+    ],
+    "reflection": [
+      0,
+      2
+    ],
+    "normal_strength": [
+      0,
+      2
+    ],
+    "grain": [
+      0,
+      1
+    ],
+    "emission": [
+      0,
+      3
+    ],
+    "texture_scale": [
+      0.05,
+      8
+    ],
+    "texture_angle": [
+      -180,
+      180
+    ],
+    "texture_strength": [
+      0,
+      1
+    ]
+  },
+  "colors": [
+    "color",
+    "specular_color",
+    "glow_color"
+  ],
+  "texture": [
+    "base",
+    "normal",
+    "rmaos",
+    "orm",
+    "glow",
+    "roughness",
+    "metallic",
+    "ao",
+    "specular"
+  ],
+  "maps": [
+    "base",
+    "normal",
+    "rmaos",
+    "glow",
+    "mask",
+    "roughness",
+    "metallic",
+    "ao",
+    "specular"
+  ],
+  "patterns": {
+    "kinds": {
+      "lotus": "Lotus",
+      "star": "Star",
+      "moon": "Moon",
+      "snow": "Snow",
+      "bloom": "Blossom",
+      "butterfly": "Butterfly",
+      "heart": "Heart",
+      "sun": "Sun",
+      "diamond": "Diamond",
+      "dots": "Dots",
+      "stripe": "Stripes",
+      "check": "Checks",
+      "image": "Image"
+    },
+    "effects": {
+      "ink": "Print",
+      "foil": "Foil",
+      "stitch": "Stitch",
+      "glow": "Emission"
+    },
+    "defaults": {
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.24,
+      "rotation": 0.0,
+      "opacity": 1.0,
+      "aspect": 1.0,
+      "tile": false,
+      "effect": "ink",
+      "enabled": true
+    },
+    "ranges": {
+      "x": [
+        0,
+        1
+      ],
+      "y": [
+        0,
+        1
+      ],
+      "size": [
+        0.01,
+        2
+      ],
+      "rotation": [
+        -360,
+        360
+      ],
+      "opacity": [
+        0,
+        1
+      ],
+      "aspect": [
+        0.1,
+        5
+      ]
+    },
+    "origin": "UV origin at top left, clockwise rotation, range 0 to 1. Omit color to retain original PNG colors."
+  },
+  "packing": {
+    "rmaos": [
+      "roughness",
+      "metallic",
+      "ao",
+      "specular"
+    ],
+    "orm": [
+      "ao",
+      "roughness",
+      "metallic"
+    ]
+  },
+  "workflow": "Run inspect for mesh IDs, then use recipe with preview or build. Without a GLB, start with white. Use texture for a tileable material."
+}

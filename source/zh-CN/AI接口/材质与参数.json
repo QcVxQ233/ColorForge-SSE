@@ -1,0 +1,306 @@
+{
+  "version": "0.2",
+  "operations": {
+    "catalog": "可用材质、纹理通道、图案效果与数值范围。无需输入文件。",
+    "inspect": "隔离分析 Mod，返回具体组件 ID、可用颜色和材质信息。可选定位图案中心。",
+    "preview": "按选择离线渲染正、背面，支持部件独显、描边与 UV 位置。只生成预览和配方。",
+    "build": "导出独立补丁或合并到同名 ESP / ESL 副本，共用一组 BS 工程。只写入新目录。",
+    "pbr_split": "无损拆分 RMAOS 或 ORM 为单通道 PNG。",
+    "pbr_pack": "从 PNG、DDS 或常数合并 RMAOS 或 ORM，导出线性 BC7 和 PNG。",
+    "pbr_surface": "从底图及可选法线、通道图、图案与纹理生成材质 PNG 与 DDS。"
+  },
+  "plugin_modes": {
+    "patch": "独立补丁",
+    "merge": "同名 ESP / ESL 合并副本"
+  },
+  "pbr_modes": {
+    "auto": "沿用原着色器",
+    "convert": "转换支持的普通材质为 True PBR"
+  },
+  "presets": {
+    "original": {
+      "name": "原材质",
+      "roughness": null,
+      "metallic": null,
+      "specular": 1.0,
+      "grain": 0.0,
+      "tint": null
+    },
+    "linen": {
+      "name": "麻布",
+      "roughness": 0.84,
+      "metallic": 0.0,
+      "specular": 0.46,
+      "grain": 0.88,
+      "tint": "#C2A782"
+    },
+    "cotton": {
+      "name": "棉布",
+      "roughness": 0.72,
+      "metallic": 0.0,
+      "specular": 0.63,
+      "grain": 0.38,
+      "tint": "#E9E4D9"
+    },
+    "silk": {
+      "name": "丝绸",
+      "roughness": 0.265,
+      "metallic": 0.055,
+      "specular": 1.36,
+      "grain": 0.12,
+      "tint": "#E7D3FC"
+    },
+    "velvet": {
+      "name": "天鹅绒",
+      "roughness": 0.59,
+      "metallic": 0.025,
+      "specular": 1.12,
+      "grain": 0.54,
+      "tint": "#6B355D"
+    },
+    "leather": {
+      "name": "皮革",
+      "roughness": 0.44,
+      "metallic": 0.015,
+      "specular": 0.9,
+      "grain": 0.67,
+      "tint": "#7D4937"
+    },
+    "patent": {
+      "name": "亮面皮革",
+      "roughness": 0.155,
+      "metallic": 0.035,
+      "specular": 1.48,
+      "grain": 0.18,
+      "tint": "#282333"
+    },
+    "metal": {
+      "name": "金属",
+      "roughness": 0.285,
+      "metallic": 0.96,
+      "specular": 1.0,
+      "grain": 0.09,
+      "tint": "#A7B2C4"
+    },
+    "gold": {
+      "name": "黄金",
+      "roughness": 0.235,
+      "metallic": 0.97,
+      "specular": 1.1,
+      "grain": 0.07,
+      "tint": "#F5BE5F"
+    },
+    "silver": {
+      "name": "白银",
+      "roughness": 0.175,
+      "metallic": 0.99,
+      "specular": 1.12,
+      "grain": 0.04,
+      "tint": "#DDE5F2"
+    },
+    "rose_gold": {
+      "name": "玫瑰金",
+      "roughness": 0.24,
+      "metallic": 0.94,
+      "specular": 1.06,
+      "grain": 0.08,
+      "tint": "#F0B2A2"
+    },
+    "bronze": {
+      "name": "黄铜",
+      "roughness": 0.395,
+      "metallic": 0.88,
+      "specular": 0.96,
+      "grain": 0.15,
+      "tint": "#C89746"
+    },
+    "steel": {
+      "name": "黑钢",
+      "roughness": 0.36,
+      "metallic": 0.93,
+      "specular": 1.09,
+      "grain": 0.16,
+      "tint": "#555B68"
+    },
+    "matte": {
+      "name": "哑光",
+      "roughness": 0.92,
+      "metallic": 0.0,
+      "specular": 0.4,
+      "grain": 0.0,
+      "tint": null
+    },
+    "satin": {
+      "name": "半光泽",
+      "roughness": 0.425,
+      "metallic": 0.02,
+      "specular": 0.99,
+      "grain": 0.035,
+      "tint": null
+    },
+    "mirror": {
+      "name": "镜面",
+      "roughness": 0.085,
+      "metallic": 1.0,
+      "specular": 1.12,
+      "grain": 0.0,
+      "tint": "#EBEFF5"
+    }
+  },
+  "ranges": {
+    "strength": [
+      0,
+      1
+    ],
+    "detail": [
+      0,
+      1
+    ],
+    "roughness": [
+      0,
+      1
+    ],
+    "metallic": [
+      0,
+      1
+    ],
+    "ao": [
+      0,
+      1
+    ],
+    "specular": [
+      0,
+      2
+    ],
+    "reflection": [
+      0,
+      2
+    ],
+    "normal_strength": [
+      0,
+      2
+    ],
+    "grain": [
+      0,
+      1
+    ],
+    "emission": [
+      0,
+      3
+    ],
+    "texture_scale": [
+      0.05,
+      8
+    ],
+    "texture_angle": [
+      -180,
+      180
+    ],
+    "texture_strength": [
+      0,
+      1
+    ]
+  },
+  "colors": [
+    "color",
+    "specular_color",
+    "glow_color"
+  ],
+  "texture": [
+    "base",
+    "normal",
+    "rmaos",
+    "orm",
+    "glow",
+    "roughness",
+    "metallic",
+    "ao",
+    "specular"
+  ],
+  "maps": [
+    "base",
+    "normal",
+    "rmaos",
+    "glow",
+    "mask",
+    "roughness",
+    "metallic",
+    "ao",
+    "specular"
+  ],
+  "patterns": {
+    "kinds": {
+      "lotus": "莲纹",
+      "star": "星芒",
+      "moon": "弦月",
+      "snow": "霜花",
+      "bloom": "樱花",
+      "butterfly": "蝶翼",
+      "heart": "心形",
+      "sun": "日轮",
+      "diamond": "菱格",
+      "dots": "波点",
+      "stripe": "斜纹",
+      "check": "棋盘格",
+      "image": "本地图案"
+    },
+    "effects": {
+      "ink": "印染",
+      "foil": "烫金",
+      "stitch": "刺绣",
+      "glow": "发光"
+    },
+    "defaults": {
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.24,
+      "rotation": 0.0,
+      "opacity": 1.0,
+      "aspect": 1.0,
+      "tile": false,
+      "effect": "ink",
+      "enabled": true
+    },
+    "ranges": {
+      "x": [
+        0,
+        1
+      ],
+      "y": [
+        0,
+        1
+      ],
+      "size": [
+        0.01,
+        2
+      ],
+      "rotation": [
+        -360,
+        360
+      ],
+      "opacity": [
+        0,
+        1
+      ],
+      "aspect": [
+        0.1,
+        5
+      ]
+    },
+    "origin": "UV 左上，顺时针，0 至 1；透明 PNG 可省略 color 以保留原色。"
+  },
+  "packing": {
+    "rmaos": [
+      "roughness",
+      "metallic",
+      "ao",
+      "specular"
+    ],
+    "orm": [
+      "ao",
+      "roughness",
+      "metallic"
+    ]
+  },
+  "workflow": "先 inspect 获取网格 ID，再用 recipe 调 preview 或 build。无 GLB 时默认全白。使用 texture 导入可平铺的材质。"
+}

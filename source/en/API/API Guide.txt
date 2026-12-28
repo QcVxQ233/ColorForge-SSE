@@ -1,0 +1,120 @@
+﻿ColorForge SSE 0.2    /    Local API for assistants and scripts
+Windows x64    •    UTF-8 JSON    •    MCP over stdio
+
+01    First request
+
+Open PowerShell in the ColorForge folder. Replace the example mod and output paths in the Request_ files before running them. Choose an output folder outside the source mod, MO2 and the game. Each preview or export goes into a new subfolder. The program never activates a package.
+
+.\ColorForgeCLI.exe doctor
+.\ColorForgeCLI.exe catalog
+.\ColorForgeCLI.exe schema
+.\ColorForgeCLI.exe ai --request ".\API\Request_Inspect.json"
+.\ColorForgeCLI.exe ai --request ".\API\Request_Preview.json"
+.\ColorForgeCLI.exe ai --request ".\API\Request_Build.json"
+
+The last command creates a separate patch. For a same-name ESP or ESL copy, use this command in its place.
+
+.\ColorForgeCLI.exe ai --request ".\API\Request_Merge_Plugin.json"
+
+You can also use the direct command-line interface.
+
+.\ColorForgeCLI.exe build --mod "D:\Example\OutfitMod" --out "D:\Example\Output" --recipe ".\API\Recipe_Brocade_Scale.json" --plugin-mode merge --bundle-meshes --sam --json
+
+Run --help for all options. The direct CLI uses scan, preview and build. The JSON analysis operation is called inspect. For automation, read machine fields such as ok, pluginMode, merged, sourceLight, stats.verified and numeric counts when available. Human descriptions, filenames for instructions and error messages depend on the language.
+
+02    JSON and MCP
+
+With ai and no --request, send one JSON object to standard input, then close the stream. With a request file, relative paths resolve from that file. External recipe and mapping paths for imported images resolve from their own folders. Prefer absolute paths for stdin and MCP. In JSON, use forward slashes or escaped backslashes for Windows paths.
+
+A successful ai call returns exit code 0 and an object with "ok":true. A rejected operation normally returns code 2 and {"ok":false,"error":"..."}. Standard output carries JSON. Progress goes to standard error. See request.schema.json and recipe.schema.json for available fields. The example.py script uses only Python's standard library. Pass the executable and mod paths. A third argument requests a preview in that output folder.
+
+python ".\API\example.py" ".\ColorForgeCLI.exe" "D:\Example\OutfitMod" "D:\Example\Output"
+
+To use MCP, start ColorForgeCLI.exe with the single argument mcp. Set the absolute command path in mcp.example.json for your own client. The server runs locally and handles one UTF-8 JSON-RPC message per line. No API key or listening port is required. It supports initialize, notifications/initialized, ping, tools/list and tools/call. Calls are processed sequentially. Allow sufficient time for large builds.
+
+The seven tools are named colorforge_ followed by the operation. Omit action from arguments. Inspect isError, structuredContent or content[0].text. A minimal call after initialization is shown below.
+
+{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"colorforge_inspect","arguments":{"mod":"D:/Example/OutfitMod","anchors":true}}}
+
+For BodySlide builds, configure the trusted local executable before launching the process. For example, in PowerShell run
+
+$env:BODYSLIDE_EXE = "D:\Example\BodySlide\BodySlide x64.exe"
+
+Check the bodyslide value returned by doctor. AI requests cannot supply an arbitrary executable path.
+
+03    Inspect and preview
+
+catalog lists presets, texture slots, pattern types and effects, parameter ranges, packing order and plugin modes. Catalog.json is the offline reference.
+
+inspect requires mod. Optional inputs is an array of matching GLB or glTF files or folders. Use plugin for multi-plugin mods, preset for a BodySlide XML, no_build to use existing meshes and alpha to choose original, auto or glb. No GLB is required for custom designs.
+
+Read warnings before building. The result includes items, slots, variants, sourceFormat, sourceLight, masters, bodySlide and mergeInfo. Each items[].id selects an item. Each key in slots identifies one editable mesh. With anchors set to true, each slot also includes a proposed uv location and a visible array. View 0 is the front and view 1 is the back. An empty array can indicate an occluded or alternate mesh.
+
+mergeInfo.available indicates whether the source structure permits merging. Check reason when false. remaining is the conservative number of free local IDs. The final record cost depends on the selected designs, shared textures and parts.
+
+preview requires mod and output. Send recipe as an object or a file path, or send profile as a path to a saved mapping. Choose one. Use select for color IDs or exact names. To compare the original, set original to true. Use only to isolate items or meshes. Use outline to mark a selection in orange and white. Other parts turn gray at 42% of their original opacity. Omit outline or pass [] to restore normal appearance. These effects are preview-only.
+
+mode accepts lit, base, normal, rmaos or glow. rotation changes the light angle from −360 to 360 degrees. brightness ranges from 0 to 3. The result includes files, profile, directory, omitted and warnings. Keep the original mod and GLB files. Reuse the returned profile in build to reproduce the design. Preserve any external image files it references.
+
+04    Build
+
+build requires mod and output. Default plugin_mode is patch. A separate ESP loads after the outfit plugin. The new ESP uses an ESL flag when it fits the conservative light range. Larger patches use an ordinary ESP.
+
+Set "plugin_mode":"merge" to put all added records into a copy of the selected ESP or ESL. The main package ends in _Merged.zip and contains one plugin with the original filename. Original flags, masters, FormIDs and records are preserved. Textures, shared BodySlide projects and meshes remain separate assets in their game folders. Keep the original mod active and let the merged package win conflicts in the left pane of MO2. Keep the original plugin position in the right pane. Disable separate patches for these colors. Rebuild from the source if the source changes. Back up saves before switching modes.
+
+A light source uses only free IDs from 0x800 through 0xFFF. An unsupported source or insufficient space produces an error. The tool does not silently switch modes. Use patch for an ESM, or select fewer colors or parts when a light plugin has limited space.
+
+Check pluginMode, merged, plugin, required, patchFormat, patchMasters and merge in the result. For a merged copy, plugin and required match. patchMasters contains the original masters. merge.originalBytesVerified confirms that removing the additions and restoring header fields reproduces the original SHA-256. merge.addedRecords is the number of added records. merge.remaining is the remaining safe ID count. Additional fields include archive, profile, validation, group, previews, warnings and stats. Check stats.verified and stats.sharedBS.
+
+resolution accepts 256, 512, 1024, 2048, 4096 or 8192. The default cap is 2048. bundle_meshes includes one set of built meshes. archive_bs controls the separate source project backup. sam requests an optional dye package. If existing definitions cover every target, sam can be null. partial preserves unmatched materials. prefix accepts up to 32 ASCII letters, digits or underscores. Use force to include detected duplicates deliberately.
+
+Set bs_only to true to organize shared BodySlide projects only. Omit select, force, sam, shader conversion and merging for this action. No plugin or item is added. plugin and patchFormat are null. bsArchive points to the backup when requested and is null otherwise. See Request_BS_Only.json.
+
+Use archive for installation and rebuilding. Even with archive_bs and bundle_meshes both false, 01_MO2 includes SliderGroups, the selected OSP projects in SliderSets and their local ShapeData files (NIF and any required OSD or BSD files). Keep the original mod and its dependencies enabled. In BodySlide, filter by the returned group and batch build once. Leave bsArchive uninstalled.
+
+05    Recipes and mappings
+
+A recipe uses schema 1. The desktop application saves schema 2 mappings such as Mapping.json. Use profile for a saved mapping. The two editions can exchange these files when the underlying inputs match. The profile preserves the supplied labels. Names in the original mod or GLB are left intact. Prefer stable mesh IDs for recipes that travel between languages.
+
+Without a GLB or recipe, ColorForge starts in white. A recipe replaces the custom design list with looks. Set include_glb to false to use GLB variants as source colors without adding them separately. Set pbr_mode to auto or convert. Use exclude for item IDs to skip in every design.
+
+Each design needs a name. Optional fields are enabled, base, default, overrides and styles. Set base to a GLB variant ID such as v002 or omit it to start from the original. default supplies a starting style. Each overrides key can be *, a part ID, a mesh ID, a unique exact name or texture: followed by a relative base map path. Overrides apply in file order. For duplicate names, use IDs. A styles entry keyed by mesh ID replaces that mesh's whole style and takes precedence.
+
+A minimal recipe for two colors
+
+{
+  "schema": 1,
+  "include_glb": false,
+  "looks": [
+    {"name":"Blue Silk","default":{"preset":"silk","color":"#385C91"}},
+    {"name":"Night Velvet","default":{"preset":"velvet","color":"#452842"}}
+  ]
+}
+
+06    Material controls
+
+Colors use #RRGGBB. color supplies the tint. strength blends it with the source and detail controls retained shading. Both range from 0 to 1. To keep the original colors of a new base texture, omit color or use strength 0.
+
+Valid preset IDs are original, linen, cotton, silk, velvet, leather, patent, metal, gold, silver, rose_gold, bronze, steel, matte, satin and mirror. roughness, metallic, grain and ao range from 0 to 1. specular, reflection and normal_strength range from 0 to 2. specular_color tints the reflection. emission ranges from 0 to 3. glow_color sets its tint. Standard shader highlights depend on the source NIF. True PBR metals couple reflected color to base color and roughness.
+
+texture accepts tileable base, normal, rmaos or orm, roughness, metallic, ao, specular and glow maps. Set texture_scale from 0.05 to 8. A higher value makes the motif larger. texture_angle ranges from −180 to 180 degrees. texture_strength ranges from 0 to 1. Set texture_gl to true for OpenGL normals. To tile the original UV atlas, use tile_original alone. Inspect seams in UV view.
+
+maps is for full-UV replacements independent of tiling. It accepts base, normal, rmaos, roughness, metallic, ao, specular, glow and mask. White mask areas accept changes. Black areas keep the original. invert_y flips the green channel of the composed normal map.
+
+patterns is an array of up to 32 layers. Later layers are on top. Use a kind from Catalog.json or choose image and supply the image path. Omit color to keep the image's own colors. x and y are normalized UV center coordinates with the origin at top left. size is a fraction of UV width from 0.01 to 2. aspect adjusts height from 0.1 to 5. rotation is clockwise in degrees. opacity ranges from 0 to 1. Use tile to repeat, enabled to hide or show, and effect to choose ink, foil, stitch or glow. Mirrored or shared UVs repeat the same artwork.
+
+07    Standalone PBR operations
+
+pbr_split takes source, output and optional packing. It writes lossless grayscale PNGs. RMAOS stores roughness, metallic, ambient occlusion and specular in RGBA order. ORM stores occlusion, roughness and metallic in RGB order.
+
+pbr_pack combines single-channel maps and numeric values from 0 to 1. Provide output and choose packing as rmaos or orm. A source packed image is optional. A supplied channel map overrides a constant. ORM has no specular channel. Set dds to false for PNGs only.
+
+pbr_surface takes a base image in source, output and optional maps, style and packing. It can create base color, normals, packed data and emission maps. BC7 DDS uses lossy compression. Keep the PNGs for lossless edits. See Request_Split.json, Request_Pack.json and Request_Surface.json.
+
+08    Included examples
+
+Recipe_Three_Fabrics.json demonstrates three custom looks. Recipe_Brocade_Scale.json compares 25% and 75% scale using included fabric maps and a foil motif. Keep Textures next to this recipe. Recipe_Texture_Template.json is a starting point for your own maps and mesh IDs. Replace its placeholders first.
+
+Velour_Coat_MO2.json targets the seven-color Velour Eclipse with a shoulder cat. Velour_Coat_ZIP.json targets the original V1.0 archive. Each contains Moonlit Linen, Moonlit Silk and Golden Lotus Brocade. The last design adds 13 motif layers. Recipe_Velour_Foil.json illustrates a single targeted design. Run inspect again before adapting any part-specific example to another outfit.
+
+For installation, game requirements and limitations, see User Guide.txt in the parent folder.

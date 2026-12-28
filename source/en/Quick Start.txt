@@ -1,0 +1,39 @@
+﻿ColorForge SSE 0.2    /    English edition
+Outfit colors, material editing and shared BodySlide projects for Skyrim SE and AE on Windows x64
+
+Extract the entire folder, then open ColorForge\ColorForge.exe. Keep _internal next to the program. The portable edition requires no Python installation. Set the path to your trusted BodySlide x64.exe under Project settings → BodySlide before your first build. Your mod, game and body dependencies must already be available.
+
+Create your own colors
+
+1. Drag a complete outfit mod onto the window. A folder from MO2, an archive or a single plugin with its resources will work. Choose an output folder outside the mod.
+2. Click Customize to start with a white design. To import existing colors, add a matching GLB or glTF before clicking Analyze.
+3. Click a mesh or choose a part from the list. Ctrl+click selects multiple meshes. Use Solo for hidden layers. Outline marks the selection in orange and white and fades other parts to gray. Toggle it off to see every color.
+4. Use Color, Material, Texture and Pattern. Give the design a distinct in-game color name and click Apply. Use New or Duplicate for more designs.
+5. Check every color you want in this build. Choose Parts to limit the items. Review uncertain GLB matches in Materials.
+
+Choose how to export
+
+Separate patch is the default. It creates an extra ESP and applies the ESL flag when the new records fit. Load that plugin after the source.
+
+Merge into a copy writes a package ending in _Merged.zip. It contains a plugin with the original ESP or ESL filename plus the supporting assets. Your original file and existing FormIDs stay intact. In MO2, keep the original mod and all its dependencies. Place the merged package after the original in the left pane so it wins file conflicts. Keep the original plugin enabled in the same position in the right pane. No additional plugin slot is needed.
+
+Use one method per outfit. Disable earlier patches for the same colors. When you change the selected colors or switch modes, new item IDs can change. Unequip earlier items and back up your save first. Rebuild after the source mod changes.
+
+Click Build and verify or Build and verify merged copy. Read Installation and Items.txt in the output folder before using the package. In MO2, install 01_MO2_*.zip and place it after the original mod in the left pane. Keep the mod and its dependencies enabled. The main package includes the BodySlide projects and their local source files. Leave the backup uninstalled.
+
+Run BodySlide through MO2, filter by the CF_…_Shared group shown on the results page, choose your preset and batch build once for all colors. Use an item browser to find the new items under the plugin named in the instructions.
+
+To organize shared BodySlide data only, clear all colors and confirm Export shared BS only. This adds no plugin.
+
+Try the included examples
+
+Open the menu on the Colors page and choose Load mappings or an AI recipe. Save your current designs first.
+• API\Recipe_Three_Fabrics.json demonstrates silk, velvet and a stitched diamond pattern.
+• API\Recipe_Brocade_Scale.json uses the included maps at 25% and 75% scale.
+• API\Velour_Coat_MO2.json and API\Velour_Coat_ZIP.json target the corresponding Velour Eclipse variants. Compare Moonlit Linen, Moonlit Silk and Golden Lotus Brocade.
+
+The API folder is inside ColorForge. See ColorForge\User Guide.txt for the full workflow and ColorForge\API\API Guide.txt for local JSON, command-line and MCP examples.
+
+Use the other edition by opening its own executable. Both support the same recipe fields and can load each other’s mappings for the same inputs. Supplied design names are preserved. They do not need to be installed together.
+
+Preview and verify the result in game before using it in an existing save.

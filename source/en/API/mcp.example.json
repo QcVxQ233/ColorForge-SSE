@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "colorforge": {
+      "command": "D:/Tools/ColorForge/ColorForgeCLI.exe",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "action": "pbr_pack",
+  "maps": {
+    "roughness": "D:/Example/Roughness.png",
+    "ao": "D:/Example/AO.png"
+  },
+  "values": {
+    "metallic": 0,
+    "specular": 0.55
+  },
+  "output": "D:/Example/Output",
+  "packing": "rmaos",
+  "dds": true
+}

@@ -1,0 +1,52 @@
+﻿ColorForge SSE     Windows x64 源码
+
+使用 64 位 CPython 3.12，在本目录打开 PowerShell。
+
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe cli.py doctor
+.\.venv\Scripts\python.exe tests\regression.py
+.\.venv\Scripts\python.exe gui.py
+
+图形界面测试接受一个独立的测试输出目录、一份完整的服装 Mod 与同款 GLB。命令会离屏点击界面并在测试目录生成结果。只验证选择与映射时加 --scan。
+.\.venv\Scripts\python.exe tests\gui_smoke.py ".\test-output" "D:\样例\服装.zip" "D:\样例\配色.glb"
+
+重新打包
+.\.venv\Scripts\python.exe -m PyInstaller --distpath .\dist --workpath .\build ColorForge.spec
+Copy-Item -LiteralPath 使用说明.txt -Destination .\dist\ColorForge\
+Copy-Item -LiteralPath licenses -Destination .\dist\ColorForge\ -Recurse
+.\dist\ColorForge\ColorForgeCLI.exe doctor
+
+GUI 与 CLI 共用一个 _internal。Qt 运行库、示例图和图标都在此目录或其子目录内。DracoPy 的私有 MSVC DLL 由构建脚本收集。程序不会安装 BodySlide 或操作 MO2。使用本地可信的 BodySlide x64.exe，可选择本机安装路径，或通过 BODYSLIDE_EXE 环境变量指定。resources\paths.json 为本机候选路径表，源码压缩包中预留为空。
+
+模块索引
+gui.py、ui_kit.py、qt_dialogs.py 与 qt_stage.py 负责桌面流程和预览。
+studio\scene.py、match.py、tex.py 负责识别和转换材质。
+studio\files.py、nif.py、tes.py 分别处理资源容器、模型和装备记录。
+studio\bs.py、sam.py、preview.py 分别处理单套工程、可选染色和实际导出图。
+studio\project.py 与 build.py 组织扫描、生成、归档和校验。
+示例图使用用户已有的服装项目，完整 Mod 与测试用 GLB 不随源码分发。
+
+0.2 同名合并与回归检查
+
+.\.venv\Scripts\python.exe tests\plugin_merge.py
+.\.venv\Scripts\python.exe tests\compatibility.py
+.\.venv\Scripts\python.exe tests\edge_formats.py
+studio\merge.py 负责原件完整索引、编号分配、同名插件与本地化表、逆向还原比较。独立补丁使用 studio\tes.py 中的 Writer。两条路径共用 studio\build.py 中的材质与工程生成逻辑。上述回归测试依赖 Windows 自带 tar，临时插件在测试结束后删除。plugin_merge.py 包含共用前缀的多插件语言表、编号空洞、越界拒绝和原记录还原测试。
+
+选区预览
+
+.\.venv\Scripts\python.exe tests\selection.py
+studio\focus.py 负责软件预览的橙色描边与非选区灰显。只在界面或指定 outline 的预览中启用。
+
+材质与图案
+
+.\.venv\Scripts\python.exe tests\materials.py
+.\.venv\Scripts\python.exe tests\diy_smoke.py ".\test-diy" "D:\样例\完整服装"
+Copy-Item -LiteralPath AI接口 -Destination .\dist\ColorForge\ -Recurse
+
+qt_editor.py、qt_canvas.py、qt_tools.py、qt_materials.py 负责编辑器、UV 命中、色板、材质与独立贴图界面。
+studio\looks.py、paint.py、fabric.py、patterns.py 负责配方、通道调整、纹理平铺与图案分层。
+studio\lighting.py 是图形界面、AI 和输出图共用的离线预览器。studio\convert.py 创建独立模型并重定向 BS 数据。
+studio\maptools.py 负责 PBR 拆分、合并与生成。studio\pbrconfig.py 处理静态 PBRNifPatcher 占位图映射。studio\api.py 定义 JSON 和 MCP stdio 接口。
+图形界面测试需要本地可信的 BodySlide x64.exe，未设置候选路径时通过环境变量 BODYSLIDE_EXE 指定。tests\diy_smoke.py 使用临时输出目录生成两套配色，截图保存在首个位置参数。建议选择具有多个可换色网格的完整 Mod。

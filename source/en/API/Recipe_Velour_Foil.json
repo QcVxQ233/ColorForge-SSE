@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "include_glb": false,
+  "looks": [
+    {
+      "name": "Gilded Violet",
+      "default": {
+        "color": "#493277",
+        "preset": "silk"
+      },
+      "overrides": {
+        "VelourEclipseCOuter": {
+          "color": "#533684",
+          "patterns": [
+            {
+              "kind": "lotus",
+              "size": 0.073,
+              "color": "#EDBB67",
+              "effect": "foil",
+              "rotation": -10,
+              "tile": true,
+              "opacity": 0.94
+            }
+          ]
+        },
+        "VelourEclipseMTopM": {
+          "color": "#EFC474",
+          "preset": "gold",
+          "specular": 1.32,
+          "reflection": 1.15,
+          "specular_color": "#FFDBAF"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$ref": "#/$defs/recipe",
+  "$defs": {
+    "style": {
+      "type": "object",
+      "properties": {
+        "preset": {
+          "type": "string",
+          "enum": [
+            "original",
+            "linen",
+            "cotton",
+            "silk",
+            "velvet",
+            "leather",
+            "patent",
+            "metal",
+            "gold",
+            "silver",
+            "rose_gold",
+            "bronze",
+            "steel",
+            "matte",
+            "satin",
+            "mirror"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "specular_color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "glow_color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "strength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "detail": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "roughness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "metallic": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "ao": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "specular": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reflection": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "normal_strength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "grain": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "emission": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "texture_scale": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 8
+        },
+        "texture_angle": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "texture_strength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "invert_y": {
+          "type": "boolean"
+        },
+        "texture_gl": {
+          "type": "boolean"
+        },
+        "tile_original": {
+          "type": "boolean"
+        },
+        "maps": {
+          "type": "object",
+          "properties": {
+            "base": {
+              "type": "string",
+              "minLength": 1
+            },
+            "normal": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rmaos": {
+              "type": "string",
+              "minLength": 1
+            },
+            "glow": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mask": {
+              "type": "string",
+              "minLength": 1
+            },
+            "roughness": {
+              "type": "string",
+              "minLength": 1
+            },
+            "metallic": {
+              "type": "string",
+              "minLength": 1
+            },
+            "ao": {
+              "type": "string",
+              "minLength": 1
+            },
+            "specular": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [],
+          "additionalProperties": false,
+          "description": "Full UV replacements. A grayscale mask applies the changes in white regions."
+        },
+        "texture": {
+          "type": "object",
+          "properties": {
+            "base": {
+              "type": "string",
+              "minLength": 1
+            },
+            "normal": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rmaos": {
+              "type": "string",
+              "minLength": 1
+            },
+            "orm": {
+              "type": "string",
+              "minLength": 1
+            },
+            "glow": {
+              "type": "string",
+              "minLength": 1
+            },
+            "roughness": {
+              "type": "string",
+              "minLength": 1
+            },
+            "metallic": {
+              "type": "string",
+              "minLength": 1
+            },
+            "ao": {
+              "type": "string",
+              "minLength": 1
+            },
+            "specular": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [],
+          "additionalProperties": false,
+          "description": "Tileable material controlled by texture_scale, texture_angle and texture_strength. Full UV replacements use maps."
+        },
+        "patterns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "lotus",
+                  "star",
+                  "moon",
+                  "snow",
+                  "bloom",
+                  "butterfly",
+                  "heart",
+                  "sun",
+                  "diamond",
+                  "dots",
+                  "stripe",
+                  "check",
+                  "image"
+                ]
+              },
+              "effect": {
+                "type": "string",
+                "enum": [
+                  "ink",
+                  "foil",
+                  "stitch",
+                  "glow"
+                ]
+              },
+              "image": {
+                "type": "string",
+                "minLength": 1
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "tile": {
+                "type": "boolean"
+              },
+              "x": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "size": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 2
+              },
+              "rotation": {
+                "type": "number",
+                "minimum": -360,
+                "maximum": 360
+              },
+              "opacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "aspect": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 5
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "kind": {
+                      "const": "image"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "image"
+                  ]
+                },
+                "else": {
+                  "not": {
+                    "required": [
+                      "image"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "maxItems": 32
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "recipe": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "looks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "uid": {
+                "type": "string",
+                "pattern": "^d[0-9]+$"
+              },
+              "base": {
+                "type": "string"
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "default": {
+                "$ref": "#/$defs/style"
+              },
+              "overrides": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/$defs/style"
+                },
+                "description": "Keys are part IDs, mesh IDs or texture: paths from inspect. Overrides are applied in order."
+              },
+              "styles": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/$defs/style"
+                }
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "pbr_mode": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "convert"
+          ]
+        },
+        "include_glb": {
+          "type": "boolean"
+        },
+        "exclude": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "looks"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

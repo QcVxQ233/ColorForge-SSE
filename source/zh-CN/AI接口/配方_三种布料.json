@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "pbr_mode": "auto",
+  "include_glb": false,
+  "looks": [
+    {
+      "name": "雾蓝丝绸",
+      "default": {
+        "color": "#486799",
+        "preset": "silk",
+        "strength": 0.95,
+        "detail": 0.85
+      }
+    },
+    {
+      "name": "暮紫绒面",
+      "default": {
+        "color": "#632D5D",
+        "preset": "velvet",
+        "roughness": 0.58,
+        "grain": 0.46
+      }
+    },
+    {
+      "name": "青瓷织锦",
+      "default": {
+        "color": "#164D53",
+        "preset": "satin",
+        "patterns": [
+          {
+            "kind": "diamond",
+            "tile": true,
+            "effect": "stitch",
+            "size": 0.055,
+            "opacity": 0.4,
+            "color": "#8EC1BB"
+          }
+        ]
+      }
+    }
+  ]
+}

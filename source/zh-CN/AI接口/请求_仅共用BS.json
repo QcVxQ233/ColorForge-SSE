@@ -1,0 +1,7 @@
+{
+  "action": "build",
+  "mod": "D:/示例/服装Mod",
+  "output": "D:/示例/输出",
+  "bs_only": true,
+  "archive_bs": true
+}

@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "include_glb": false,
+  "looks": [
+    {
+      "name": "Small Diamond Frost",
+      "default": {
+        "texture": {
+          "base": "./Textures/Brocade_BaseColor.png",
+          "normal": "./Textures/Brocade_NormalDX.png",
+          "roughness": "./Textures/Brocade_Roughness.png"
+        },
+        "texture_scale": 0.25,
+        "texture_angle": 28,
+        "texture_strength": 0.64,
+        "patterns": [
+          {
+            "kind": "image",
+            "image": "./Textures/Motif.png",
+            "effect": "foil",
+            "x": 0.46,
+            "y": 0.24,
+            "size": 0.094,
+            "rotation": 0,
+            "opacity": 0.9,
+            "tile": true
+          }
+        ],
+        "preset": "silk"
+      }
+    },
+    {
+      "name": "Large Diamond Frost",
+      "default": {
+        "texture": {
+          "base": "./Textures/Brocade_BaseColor.png",
+          "normal": "./Textures/Brocade_NormalDX.png",
+          "roughness": "./Textures/Brocade_Roughness.png"
+        },
+        "texture_scale": 0.75,
+        "texture_angle": 28,
+        "texture_strength": 0.64,
+        "patterns": [
+          {
+            "kind": "image",
+            "image": "./Textures/Motif.png",
+            "effect": "foil",
+            "x": 0.46,
+            "y": 0.24,
+            "size": 0.094,
+            "rotation": 0,
+            "opacity": 0.9,
+            "tile": true
+          }
+        ],
+        "preset": "silk"
+      }
+    }
+  ]
+}

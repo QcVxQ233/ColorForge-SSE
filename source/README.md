@@ -1,0 +1,18 @@
+# ColorForge SSE 0.2
+
+| 语言 / Edition | 源码 / Source | 构建说明 / Build instructions |
+| --- | --- | --- |
+| 简体中文 | [zh-CN](./zh-CN/) | [Windows x64 构建说明](./zh-CN/构建说明.txt) |
+| English | [en](./en/) | [Build on Windows x64](./en/Build%20Instructions.txt) |
+
+每个语言目录都可以独立构建桌面程序和命令行工具。使用 64 位 Python 3.12，在所选目录按构建说明安装依赖，再运行下方的 BodySlide 导出测试。测试在临时目录中检查主包内的分组、工程和源数据，并验证缺件或篡改时能否拦截导出。测试无需游戏文件或 BodySlide。
+
+Each edition builds both the desktop app and the CLI. Use 64-bit Python 3.12 and follow the build instructions in your chosen directory. After installing the dependencies, run the BodySlide export test below. It checks groups, projects and source files in the main ZIP and verifies that missing or altered files are rejected. This test uses temporary fixtures and runs without Skyrim or BodySlide.
+
+```powershell
+.\.venv\Scripts\python.exe tests\bs_export.py
+```
+
+实际重刷体型时，请在项目设置中指定自己的 `BodySlide x64.exe`，或设置环境变量 `BODYSLIDE_EXE`。保留原 Mod 和所需的身体滑块。
+
+For real mesh builds, select your own `BodySlide x64.exe` in Project settings or set `BODYSLIDE_EXE`. Keep the original mod and any required body sliders.
