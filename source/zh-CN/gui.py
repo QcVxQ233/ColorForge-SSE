@@ -1100,6 +1100,14 @@ class App(QMainWindow):
                 True,
             )
         )
+        physics = st.get("physics", {})
+        if physics.get("packed") or physics.get("external"):
+            count = len(physics["packed"])
+            missing = len(physics["external"])
+            msg = f"SMP 物理 · 主包已校验 {count} 份 XML。请保留原 Mod 的模型、贴图和 FSMP 依赖。"
+            if missing:
+                msg += f" 另有 {missing} 项未打包，请查看提醒并核对依赖。"
+            doc.addWidget(text(msg, 13, "#AF4D13" if missing else MUTED, 500, True))
         if info["warnings"]:
             doc.addWidget(
                 btn(

@@ -101,6 +101,8 @@ Place the main package after the original mod in the left pane of MO2. Keep the 
 
 Start BodySlide through MO2, filter by the CF_…_Shared group, choose a preset and batch build once for all colors. Consider Build Morphs. Each wearable mesh has its own project and all colors share its output. If zaps remove shapes or change the mesh order, regenerate the package with that preset.
 
+The main ZIP includes local outfit physics XML files referenced by the meshes. Check the export screen for counts and the installation notes for any external paths. If cloth or accessories stay rigid, verify that those XML files are present, FSMP is working and the source mod is enabled. A merged copy still uses the source mod for textures and other meshes.
+
 If an older export has only SliderGroups, open the complete source mod in ColorForge SSE 0.2, load your saved mappings or recipe if needed, and export again. Replace the old package with the new main ZIP. Restart BodySlide if it was open.
 
 Clear every color to export shared BodySlide data only. No new items, plugin or SAM package will be created. Recovered projects use the current meshes as a base and cannot reconstruct the author’s exact zaps or slider logic. Check the report for missed weight pairs, missing source textures or external body dependencies.

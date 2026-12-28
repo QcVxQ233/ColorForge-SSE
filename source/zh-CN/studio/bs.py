@@ -6,6 +6,7 @@ import struct, re, os, json, time, subprocess, shutil
 from pathlib import Path
 from .files import Problem, need, key, safe_name, local, xml, dumpxml, meshpath, tool_root, respath, digest
 from .nif import shapes, txt
+from .physics import choose_project
 import numpy as np
 import xml.etree.ElementTree as ET
 
@@ -137,6 +138,7 @@ class Body:
         self.results = {}
         self.built = False
         self.haspreset = False
+        candidates = {}
         for path in assets.osp():
             root = xml(path, self.warn)
             self.originals[path] = root
@@ -175,10 +177,13 @@ class Body:
                     )
                 proj = Project(node, path, target, list(dict.fromkeys(deps)))
                 self.osp_sets[path].append(proj)
-                if key(target) in self.projects:
-                    self.warn("同一输出有多个工程，默认选第一个：" + target)
-                    continue
-                self.projects[key(target)] = proj
+                candidates.setdefault(key(target), []).append(proj)
+        for output, choices in candidates.items():
+            self.check()
+            chosen = choices[0] if len(choices) == 1 else choose_project(assets, choices)
+            if len(choices) > 1:
+                self.warn("同一输出有多个工程，已根据原模型物理引用和工程顺序选择：" + chosen.name + " / " + chosen.out)
+            self.projects[output] = chosen
 
     def find(self, path):
         return self.projects.get(key(paired_name(meshpath(path), 1)))

@@ -11,8 +11,9 @@ Each edition builds both the desktop app and the CLI. Use 64-bit Python 3.12 and
 
 ```powershell
 .\.venv\Scripts\python.exe tests\bs_export.py
+.\.venv\Scripts\python.exe tests\physics_export.py
 ```
 
-实际重刷体型时，请在项目设置中指定自己的 `BodySlide x64.exe`，或设置环境变量 `BODYSLIDE_EXE`。保留原 Mod 和所需的身体滑块。
+第二项测试检查 SMP 引用、主包中的物理 XML、缺失依赖提示和文件完整性。实际重刷体型时，请在项目设置中指定自己的 `BodySlide x64.exe`，或设置环境变量 `BODYSLIDE_EXE`。保留原 Mod 和所需的身体滑块。
 
-For real mesh builds, select your own `BodySlide x64.exe` in Project settings or set `BODYSLIDE_EXE`. Keep the original mod and any required body sliders.
+The second test covers SMP references, bundled XML files, missing dependency warnings and file integrity. For real mesh builds, select your own `BodySlide x64.exe` in Project settings or set `BODYSLIDE_EXE`. Keep the original mod and any required body sliders.

@@ -11,6 +11,7 @@ from .bs import paired_name, BS
 from .match import uv_id
 from .project import alt_for
 from .convert import Conversion
+from .physics import Physics
 from collections import Counter
 
 
@@ -74,6 +75,7 @@ class Patch:
         self.bound = {}
         self.material_paths = {}
         self.route = Conversion(a)
+        self.physics = Physics(a)
 
     def match_model(self, f, path, shape):
         ck = f.id, key(path), shape.index
@@ -292,6 +294,15 @@ class Patch:
             a.warn("额外模型未能可靠对应，原样保留：" + p + " / " + n)
         self.route.install(self.dest)
         self.projects = a.bs.export(self.dest, self.pathset, a.cfg.bundle_meshes, self.route.projects)
+        # SMP reads XML at the path stored in each NIF, even for redirected shaders.
+        extras = {row["target"] for row in self.route.manifest}
+        # First-person models without an OSP can still have their own SMP bindings.
+        used = {row["source"] for row in self.items}
+        for f in families:
+            if not self.items or f"{f.base.fid:08X}" in used:
+                extras.update(p for _, _, p, _ in a.paths(f.base, main=False))
+        self.physics.collect(self.projects, extras)
+        self.physics.install(self.dest)
         if self.items and not self.merged and self.writer.n > 0x1000:
             a.warn("新增记录超出保守的轻量插件范围，已改用常规 ESP。")
         return self.projects
@@ -425,6 +436,7 @@ class Patch:
                 need(len(self.items) == sum(r.kind == b"ARMO" for r in recs), "装备数与生成清单不一致")
                 need(len(seen) == len(a.tex.info), "存在未引用的 DDS")
             sources = a.bs.validate_sources(z, self.projects)
+            physics = self.physics.validate(z)
             if a.cfg.bundle_meshes:
                 for pr in self.projects:
                     for path in {pr.out, paired_name(pr.out, 0)}:
@@ -442,6 +454,7 @@ class Patch:
             "distinctModels": len(models),
             "sharedBS": len(self.projects),
             "bsFiles": sources,
+            "physics": physics,
             "light": bool(self.items and (a.src.light if self.merged else self.writer.n <= 0x1000)),
             "isolatedBuild": a.bs.built,
             "verified": True,
@@ -649,7 +662,7 @@ def _export(a, scan=False):
                 ),
                 "如有“共用BS工程_仅备份.zip”，仅供单独编辑，无需安装。",
                 (
-                    "新增物品沿用原装备物理和槽位。材质与图案按方案导出。"
+                    "新增物品沿用原装备槽位。材质与图案按方案导出。"
                     f"可用物品获取工具在 {patch.outname} 下查找新增物品。未改锻造、商店或掉落。"
                     if patch.items
                     else "仅整理工程，游戏中仍使用原装备。"
@@ -661,6 +674,16 @@ def _export(a, scan=False):
                 "全组只刷一次。每个不同的穿戴模型保留对应滑块，颜色间共用同一输出路径。",
                 "",
             ]
+            physics = validation["physics"]
+            if physics["packed"] or physics["external"]:
+                guide += [
+                    "",
+                    "SMP 物理文件",
+                    "原 Mod 仍需启用，用于提供原始模型、贴图和其他依赖。角色动态效果需要可用的 FSMP。",
+                ]
+                guide += ["已随主包校验  " + path for path in physics["packed"]]
+                guide += ["未随主包提供，请核对依赖  " + path for path in physics["external"]]
+                guide.append("")
             if patch.merged:
                 guide += [
                     "不要同时启用由同一份原件生成的独立补丁或另一份同名合并包。保留所有配色时请一起导出。",

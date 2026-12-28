@@ -1131,6 +1131,14 @@ class App(QMainWindow):
                 True,
             )
         )
+        physics = st.get("physics", {})
+        if physics.get("packed") or physics.get("external"):
+            count = len(physics["packed"])
+            missing = len(physics["external"])
+            msg = f"SMP · {count} XML files verified. Keep the original meshes, textures and FSMP installed."
+            if missing:
+                msg += f" {missing} references are not bundled. See Warnings for required files."
+            doc.addWidget(text(msg, 13, "#AF4D13" if missing else MUTED, 500, True))
         if info["warnings"]:
             doc.addWidget(
                 btn(

@@ -237,7 +237,7 @@ def bsa(path, dest, check, warn=None):
             fn = folder + "/" + txt(name)
             if Path(fn).suffix.lower() not in EXT:
                 continue
-            # Sidecar physics XML under meshes is never used for colour or BS.
+            # Keep resolvable outfit XML files for SMP. Never invent a path for a lossy name.
             # A lossy BSA filename can contain '?', which cannot be materialised on Windows.
             if key(folder).startswith("meshes\\") and fn.lower().endswith(".xml") and "?" in txt(name):
                 local(dest, fn.replace("?", "_"))  # Still reject traversal and invalid directories.

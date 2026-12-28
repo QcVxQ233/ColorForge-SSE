@@ -11,6 +11,7 @@ from .bs import paired_name, BS
 from .match import uv_id
 from .project import alt_for
 from .convert import Conversion
+from .physics import Physics
 from collections import Counter
 
 
@@ -74,6 +75,7 @@ class Patch:
         self.bound = {}
         self.material_paths = {}
         self.route = Conversion(a)
+        self.physics = Physics(a)
 
     def match_model(self, f, path, shape):
         ck = f.id, key(path), shape.index
@@ -311,6 +313,15 @@ class Patch:
             a.warn("No reliable match for an extra mesh. Keeping the original for " + p + " / " + n)
         self.route.install(self.dest)
         self.projects = a.bs.export(self.dest, self.pathset, a.cfg.bundle_meshes, self.route.projects)
+        # SMP reads XML at the path stored in each NIF, even for redirected shaders.
+        extras = {row["target"] for row in self.route.manifest}
+        # First-person models without an OSP can still have their own SMP bindings.
+        used = {row["source"] for row in self.items}
+        for f in families:
+            if not self.items or f"{f.base.fid:08X}" in used:
+                extras.update(p for _, _, p, _ in a.paths(f.base, main=False))
+        self.physics.collect(self.projects, extras)
+        self.physics.install(self.dest)
         if self.items and not self.merged and self.writer.n > 0x1000:
             a.warn("New records exceed the conservative light plugin range. Using a regular ESP.")
         return self.projects
@@ -454,6 +465,7 @@ class Patch:
                 )
                 need(len(seen) == len(a.tex.info), "Unreferenced DDS found")
             sources = a.bs.validate_sources(z, self.projects)
+            physics = self.physics.validate(z)
             if a.cfg.bundle_meshes:
                 for pr in self.projects:
                     for path in {pr.out, paired_name(pr.out, 0)}:
@@ -471,6 +483,7 @@ class Patch:
             "distinctModels": len(models),
             "sharedBS": len(self.projects),
             "bsFiles": sources,
+            "physics": physics,
             "light": bool(self.items and (a.src.light if self.merged else self.writer.n <= 0x1000)),
             "isolatedBuild": a.bs.built,
             "verified": True,
@@ -682,7 +695,7 @@ def _export(a, scan=False):
                 ),
                 "If present, Shared_BS_Backup_Only.zip is for separate editing. Leave it uninstalled.",
                 (
-                    "New items keep the original equipment slots and physics. Materials and patterns follow your designs. "
+                    "New items keep the original equipment slots. Materials and patterns follow your designs. "
                     f"Use an item browser to find the new items under {patch.outname}. Crafting, vendors and drops are unchanged."
                     if patch.items
                     else "Only projects were exported. Use the original items in game."
@@ -694,6 +707,16 @@ def _export(a, scan=False):
                 "Batch build the group once. Each distinct wearable model keeps its own sliders. All colors share the same output paths.",
                 "",
             ]
+            physics = validation["physics"]
+            if physics["packed"] or physics["external"]:
+                guide += [
+                    "",
+                    "SMP physics files",
+                    "Keep the source mod enabled for original meshes, textures and dependencies. SMP requires a working FSMP installation.",
+                ]
+                guide += ["Verified in the main package  " + path for path in physics["packed"]]
+                guide += ["Not bundled, check dependencies  " + path for path in physics["external"]]
+                guide.append("")
             if patch.merged:
                 guide += [
                     "Disable any separate patch or other merged copy from this source. Export all the colors you want together.",

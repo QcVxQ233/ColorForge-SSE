@@ -118,3 +118,5 @@ Recipe_Three_Fabrics.json demonstrates three custom looks. Recipe_Brocade_Scale.
 Velour_Coat_MO2.json targets the seven-color Velour Eclipse with a shoulder cat. Velour_Coat_ZIP.json targets the original V1.0 archive. Each contains Moonlit Linen, Moonlit Silk and Golden Lotus Brocade. The last design adds 13 motif layers. Recipe_Velour_Foil.json illustrates a single targeted design. Run inspect again before adapting any part-specific example to another outfit.
 
 For installation, game requirements and limitations, see User Guide.txt in the parent folder.
+
+stats.physics.packed lists the SMP files verified against the input. stats.physics.external lists unresolved or excluded references. Keep the source mod and dependencies such as FSMP.
