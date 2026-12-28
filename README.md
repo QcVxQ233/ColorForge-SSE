@@ -98,5 +98,5 @@ For portable use, place the extracted `colorforge-sse` folder beside the top-lev
 
 ## 组件与素材 / Components and assets
 
-第三方组件许可见 `ColorForge/licenses`。示例服装图来自 [QH] Velour Eclipse，相关素材归各自权利人所有。使用或分发前请核对原作者的许可。  
-See `ColorForge/licenses` for third-party notices. The sample outfit images feature [QH] Velour Eclipse. Assets belong to their respective owners. Check the authors’ permissions before using or redistributing their work.
+第三方组件许可见 `ColorForge/licenses`。相关素材归各自权利人所有。使用或分发前请核对原作者的许可。  
+See `ColorForge/licenses` for third-party notices. Assets belong to their respective owners. Check the authors’ permissions before using or redistributing their work.
