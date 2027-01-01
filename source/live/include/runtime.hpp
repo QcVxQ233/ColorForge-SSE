@@ -14,6 +14,7 @@ public:
     struct Session { bool playing{}; Looks saved; };
     Session suspend();
     void revert();
+    void beforeSave();
     void save(skse::Serialization&);
     bool input(Input* events, bool allowed, InputPacket* packet = nullptr);
     bool frame(Renderer& renderer); // Render thread. True requests one main-thread task.

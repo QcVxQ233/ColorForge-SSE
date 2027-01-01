@@ -677,18 +677,57 @@ struct Panel {
         return edited;
     }
 
+    void footerHint(float w)
+    {
+        const auto p = ui::GetCursorScreenPos();
+        ui::Dummy({w, em(1)});
+        if (!view.status.empty() || view.saving) {
+            const auto status = !view.status.empty() ? view.status : tr("Applying changes...", "正在应用修改");
+            clipped(p, w, view.error ? rgb(0xffa49e) : muted, status);
+            tip(status);
+            return;
+        }
+
+        const float offset = em(1.18f);
+        const bool dragging = view.orbitAvailable && view.orbitActive;
+        const auto color = dragging ? accent : muted;
+        auto hint = [&](const char* label, const char* compact) {
+            clipped({p.x + offset, p.y}, w - offset, color,
+                    ui::CalcTextSize(label).x <= w - offset ? label : compact);
+        };
+        if (dragging)
+            hint(tr("Release to stop orbiting  ·  Scroll to zoom", "松开左键停止旋转  ·  滚轮缩放"),
+                 tr("Release to stop", "松开左键停止旋转"));
+        else if (view.dirty)
+            hint(tr("Make a game save after applying.", "应用后请在游戏中存档"),
+                 tr("Save game after applying", "应用后请存档"));
+        else if (!view.orbitAvailable)
+            hint(tr("Open in third person to orbit and zoom", "切换到第三人称再打开面板即可旋转和缩放"),
+                 tr("Switch to third person", "请切换到第三人称"));
+        else
+            hint(tr("Drag outside to orbit · Scroll to zoom · Middle-click to reset",
+                    "面板外左键拖动旋转视角  ·  滚轮缩放  ·  中键复位"),
+                 tr("Drag to orbit  ·  Scroll to zoom", "面板外拖动旋转  ·  滚轮缩放"));
+
+        // A small mouse marks the area that reveals the full control guide.
+        const float x = p.x + em(.36f), y = p.y + ui::GetFontSize()/2;
+        const float r = em(.30f), h = em(.46f);
+        canvas()->AddRect({x-r, y-h}, {x+r, y+h}, color, r, 0, 1.5f);
+        canvas()->AddLine({x, y-h*.55f}, {x, y-h*.14f}, view.orbitAvailable ? accent : muted, 2);
+        tip(view.orbitAvailable
+            ? tr("Outside the panel, drag with the left button to orbit.\nScroll to zoom. Middle-click to reset the view.\nEsc cancels all edits.",
+                 "在面板外按住左键拖动，旋转视角。\n滚轮缩放，单击中键重置视角。\n按 Esc 取消本次全部修改。")
+            : tr("Close the panel and switch to third person.\nReopen it to orbit and zoom.\nEsc cancels all edits.",
+                 "关闭面板，切换到第三人称。\n重新打开面板即可旋转和缩放。\n按 Esc 取消本次全部修改。"));
+    }
+
     void footer()
     {
         const float w = width(), h = em(2.4f), gap = em(.48f);
         const auto at = ui::GetCursorScreenPos();
         canvas()->AddLine(at, {at.x + w, at.y}, line, 1);
         space(.8f);
-        const auto status = !view.status.empty() ? view.status : view.dirty
-            ? tr("Make a game save after applying.", "应用后请在游戏中存档")
-            : tr("Esc cancels this session", "按 Esc 取消本次编辑");
-        clipped(ui::GetCursorScreenPos(), w, view.error ? rgb(0xffa49e) : muted, status);
-        ui::Dummy({w, em(1)});
-        tip(status);
+        footerHint(w);
         space(.8f);
         const float compareWidth = (w-2*gap)*.39f;
         ui::BeginDisabled(view.saving);
@@ -780,6 +819,7 @@ const char* glyphs()
         "对射将属布应底度张强当戏或所按改放文新旋明暗有服本材染查档棉次比"
         "法泽消清游玫理瑰用白的皮看穿粗糙纹线细绒绸编缩色节表装角请貌质贴"
         "转辑输还部配金钢铜银镜除面革颜高鹅麻黄黑，自动°×"
-        "留褶皱直接替换叠加和透已·";
+        "留褶皱直接替换叠加和透已·"
+        "正在松开左键停止滚轮切换到第三人称再打板即外拖复单击重置视关闭";
 }
 }

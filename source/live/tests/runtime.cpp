@@ -1,6 +1,7 @@
 // Exercise the production render/UI -> main task -> scene -> SKSE serialization path.
 // The player and co-save callbacks are fixtures. The swap chain, compute and pixel passes are real.
 #include "runtime.hpp"
+#include "../scene/camera.hpp"
 #include "addresses.hpp"
 #include "textures.hpp"
 #include "scene_fixture.hpp"
@@ -10,6 +11,18 @@
 #include <wincodec.h>
 
 namespace {
+camera::PlayerCamera playerCam{};
+camera::PlayerCamera* cameraSlot = &playerCam;
+camera::ThirdPerson third{};
+std::uintptr_t resolveLive(std::uint64_t id, std::uint64_t ae) {
+    if (id == 514642) return addr(&cameraSlot);
+    if (id == 12193) return addr(+[](std::uint32_t& out, Player* p) {
+        CHECK(p == &player);
+        out = 0x100007u;
+    });
+    return resolve(id, ae);
+}
+
 std::vector<std::byte> saved;
 std::uint32_t tag{}, format{};
 std::vector<Record> written;
@@ -150,7 +163,12 @@ void test(const char* capture) {
     CHECK(cfg.toggle==66 && cfg.chinese);
     Runtime r(cfg, ".");
     std::string error;
-    CHECK(r.initialize(resolve,se1597,error));
+    playerCam.target = 0x100007u;
+    playerCam.current = playerCam.third = &third;
+    third.id = 9;
+    third.owner = &playerCam;
+    third.targetZoom = third.currentZoom = .4f;
+    CHECK(r.initialize(resolveLive,se1597,error));
     auto stream=cosave();
     auto frame = [&]{screen.frame(r);};
     auto waitForMaterial = [&] {
@@ -173,6 +191,23 @@ void test(const char* capture) {
         move.dx=x-int(p.x); move.dy=y-int(p.y);
         CHECK(r.input(&move,true)); frame();
     };
+    auto button = [&](int code, bool down) {
+        Button b{};
+        b.device=1; b.code=code; b.value=down; b.held=down ? 0.f : .05f;
+        CHECK(r.input(&b,true));
+    };
+    auto wheel = [&](int code) {
+        button(code,true); button(code,false); frame();
+    };
+    auto delta = [&](int dx, int dy) {
+        Mouse m{};
+        m.device=m.type=1; m.dx=dx; m.dy=dy;
+        CHECK(r.input(&m,true));
+    };
+    auto originalView = [&] {
+        CHECK(!third.freeRotation && third.yaw==0 && third.pitch==0);
+        CHECK(third.currentZoom==.4f && third.targetZoom==.4f);
+    };
     auto click = [&](int x,int y) {
         move(x,y);
         Button b{};
@@ -192,6 +227,52 @@ void test(const char* capture) {
     auto* panel = ImGui::FindWindowByName("###ColorForge");
     CHECK(panel && panel->Size.y > 800);
     const int x = int(panel->Pos.x), y = int(panel->Pos.y);
+    // A popup owns the first outside click, and panel wheels remain UI events.
+    move(x+180, y+110);
+    wheel(8); originalView();
+    click(x+180,y+100);
+    CHECK(!ImGui::GetCurrentContext()->OpenPopupStack.empty());
+    move(400,500); wheel(9); originalView();
+    button(0,true); frame(); delta(25,20); frame();
+    button(0,false); frame(); frame();
+    CHECK(ImGui::GetCurrentContext()->OpenPopupStack.empty());
+    originalView();
+
+    // A press on the panel stays with ImGui even after crossing the boundary.
+    move(x+165,y+42); button(0,true); frame();
+    move(220,300); wheel(8);
+    button(0,false); frame(); frame(); originalView();
+
+    // A single input burst can cross the panel edge before pressing. Keep
+    // rotating past screen bounds, then reveal the cursor at its anchor.
+    move(x+180,y+110);
+    auto anchor = ImGui::GetIO().MousePos;
+    delta(210-int(anchor.x),300-int(anchor.y)); button(0,true); frame();
+    CHECK(!ImGui::GetIO().MouseDrawCursor);
+    delta(1350,-90); frame();
+    CHECK(third.freeRotation && third.yaw > 1.56f && third.yaw < 1.58f && third.pitch < -.5f);
+    CHECK(ImGui::GetIO().MousePos.x==210 && ImGui::GetIO().MousePos.y==300);
+    const float yaw = third.yaw;
+    wheel(8);
+    CHECK(third.currentZoom<.4f && third.targetZoom==third.currentZoom);
+    const float nearZoom = third.currentZoom;
+    button(0,false); frame(); frame();
+    CHECK(ImGui::GetIO().MouseDrawCursor && third.yaw==yaw);
+    wheel(9); CHECK(third.currentZoom>nearZoom);
+    button(2,true); button(2,false); frame(); originalView();
+
+    // A first-person or cinematic state must never receive camera commands.
+    playerCam.current=nullptr; frame(); frame();
+    button(0,true); delta(300,50); button(0,false); wheel(8); frame(); originalView();
+    playerCam.current=&third; frame(); frame();
+    move(400,500); button(0,true); delta(90,-15); frame();
+    CHECK(third.freeRotation);
+    r.input(nullptr,false); frame(); originalView();
+    CHECK(!press(12));
+    CHECK(press(66)); frame(); frame();
+    CHECK(ImGui::GetIO().MouseDrawCursor);
+    button(0,false); frame(); // swallowed late release from the previous edit
+    originalView();
     click(x+260, y+156); // material
     CHECK(panel->StateStorage.GetInt(panel->GetID("section"))==1);
     click(x+88, y+379); // gold
@@ -200,13 +281,25 @@ void test(const char* capture) {
     CHECK(preview != base.Get());
     auto gold = gpu.read(gpu_test::View(preview))[0];
     CHECK(gold[0] > gold[1] && gold[1] > gold[2] && gold[3]==193);
+    move(200,400);
+    button(0,true); delta(180,10); button(0,false); wheel(8);
+    CHECK(third.freeRotation && third.currentZoom<.4f);
+    CHECK(vest.shader->material->diffuse->renderer->view==preview);
+    r.beforeSave(); originalView();
     r.save(stream);
     CHECK(saved.empty()); // autosave while previewing
+    frame();
+    CHECK(third.freeRotation && third.currentZoom<.4f);
+    button(2,true); button(2,false); frame(); originalView();
+    CHECK(vest.shader->material->diffuse->renderer->view==preview);
+    wheel(9); CHECK(third.currentZoom>.4f);
     CHECK(press(1)); frame(); frame();
-    CHECK(vest.shader==&shared && !press(12));
+    CHECK(vest.shader==&shared && !press(12)); originalView();
     CHECK(press(66)); frame(); frame();
     click(x+88,y+379);
+    move(200,400); wheel(8); CHECK(third.currentZoom<.4f);
     click(x+403,y+852); // save
+    originalView();
     r.save(stream);
     auto rec = decode(saved);
     CHECK(rec && rec->style.preset==8);
@@ -234,6 +327,12 @@ void test(const char* capture) {
     slot.partClone=&vest.ni; r.sync(); frame(); frame();
     CHECK(vest.shader!=&shared);
     CHECK(press(66)); frame(); frame();
+    // Show the idle guide, the save reminder and the active orbit as three
+    // actual panel renders in the optional gallery.
+    click(x+90,y+156);
+    CHECK(panel->StateStorage.GetInt(panel->GetID("section"))==0);
+    move(200,400); frame();
+    screen.capture(0,capture);
     click(x+398,y+156); // textures
     auto* layered = vest.shader->material->diffuse->renderer->view;
     click(x+372,y+426); // direct replacement
@@ -248,16 +347,24 @@ void test(const char* capture) {
     compare.held=.2f; compare.value=0;
     CHECK(r.input(&compare,true)); frame(); frame();
     CHECK(vest.shader!=&shared && vest.shader->material->diffuse->renderer->view==replaced);
-    for (int i=0; i<3; ++i) {
+    for (int i=1; i<3; ++i) {
         click(x+90+154*i, y+156);
         CHECK(panel->StateStorage.GetInt(panel->GetID("section"))==i);
         move(200,400); frame();
+        if (i==2) {
+            button(0,true); delta(-230,50); frame();
+            CHECK(third.freeRotation && !ImGui::GetIO().MouseDrawCursor);
+            CHECK(vest.shader->material->diffuse->renderer->view==replaced);
+        }
         screen.capture(i,capture);
     }
+    button(0,false); frame();
     // A failed game load rolls back to the last committed state, not to the draft.
     click(x+260, y+156);
     click(x+88, y+379);
+    move(200,400); wheel(9); CHECK(third.currentZoom>.4f);
     auto previous = r.suspend();
+    originalView();
     CHECK(previous.playing && previous.saved == remapped && !press(66));
     r.revert(); // SKSE Revert may fire during a failed load.
     CHECK(!press(66));
@@ -312,6 +419,9 @@ void test(const char* capture) {
         CHECK(press(66)); frame(); frame();
         click(x+88, y+379);
         CHECK(vest.shader!=&shared && vest.shader!=before);
+        move(200,400);
+        button(0,true); delta(35,50); button(0,false); wheel(9);
+        CHECK(third.freeRotation && third.currentZoom>.4f);
         screen.deferSync = true;
         click(x+403,y+852);
         if (how==0) r.input(nullptr,false);
@@ -322,6 +432,7 @@ void test(const char* capture) {
         r.sync();
         screen.deferSync = false;
         frame(); frame();
+        originalView();
         written.clear(); r.save(stream);
         CHECK(written.size()==1 && written.front().style==silk);
         if (how==2) {
@@ -366,7 +477,12 @@ void test(const char* capture) {
     r.revert(); frame(); // Script-only reverts should not permanently disable input.
     CHECK(vest.shader==&shared && trim.shader==&shared);
     CHECK(press(66)); frame(); frame();
-    CHECK(press(66)); frame();
+    move(220,400); wheel(8); CHECK(third.currentZoom<.4f);
+    CHECK(press(66)); frame(); originalView();
+    CHECK(press(66)); frame(); frame();
+    move(220,400); wheel(9); CHECK(third.currentZoom>.4f);
+    click(x+470,y+42); // close icon
+    CHECK(!press(12)); originalView();
     r.session(false); frame();
     release(trim.shader);
     release(vest.shader); release(mat.base.diffuse); release(mat.base.normal);
@@ -378,7 +494,7 @@ int main(int argc, char** argv) try {
     CHECK(SUCCEEDED(CoInitializeEx(nullptr,COINIT_MULTITHREADED)));
     test(argc>2 ? argv[2] : nullptr);
     CoUninitialize();
-    std::puts("PASS in-process input, D3D11 UI, baking, cancel, co-save, FormID remap, re-equip, failed load and isolated edits");
+    std::puts("PASS input, orbit, zoom, reset, D3D11 UI, baking, cancel, co-save, FormID remap, re-equip, failed load and isolated edits");
 } catch (const std::exception& e) {
     std::fprintf(stderr,"%s\n",e.what()); return 1;
 }

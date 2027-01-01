@@ -61,6 +61,7 @@ struct Overlay::Impl {
     OverlayState::Cache renderState;
     ID3D11Device* device{};
     ImVec2 mouse{};
+    Gestures gestures;
     Clock::time_point last{};
     float fontSize{};
     bool hasChinese{}, ctrl{};
@@ -120,11 +121,20 @@ struct Overlay::Impl {
         return true;
     }
 
-    void input(ImGuiIO& io, std::span<const Signal> events, const Settings& cfg) {
+    void input(ImGuiIO& io, std::span<const Signal> events, const Settings& cfg, bool orbitAvailable) {
+        // The current event can contain movement AND a click. Test the software
+        // cursor at that point, not the previous frame's ImGui hover flag.
+        auto* panel = ImGui::FindWindowByName("###ColorForge");
+        auto outside = [&] {
+            return orbitAvailable && panel && ImGui::GetCurrentContext()->OpenPopupStack.empty() &&
+                   !panel->Rect().Contains(mouse);
+        };
+        if (!orbitAvailable && gestures.dragging()) gestures.reset();
         const bool text = std::ranges::any_of(events, [](const Signal& s){return s.type==Signal::Char;});
         for (auto [type,code,value] : events) {
             switch (type) {
             case Signal::Toggle:
+                gestures.reset();
                 io.ClearEventsQueue();
                 io.ClearInputKeys();
                 io.ClearInputMouse();
@@ -132,14 +142,24 @@ struct Overlay::Impl {
                 mouse = {io.DisplaySize.x*.84f, io.DisplaySize.y*.47f};
                 io.AddMousePosEvent(mouse.x, mouse.y);
                 break;
-            case Signal::Move:
-                mouse.x = std::clamp(mouse.x + code * cfg.mouseSpeed, 0.f, io.DisplaySize.x-1);
-                mouse.y = std::clamp(mouse.y + value * cfg.mouseSpeed * (cfg.invertY ? -1 : 1),
-                                     0.f, io.DisplaySize.y-1);
+            case Signal::Move: {
+                const float dx = code * cfg.mouseSpeed;
+                const float dy = value * cfg.mouseSpeed * (cfg.invertY ? -1 : 1);
+                // During an orbit keep the pointer anchored. Relative deltas
+                // allow continuous rotation even at the edge of the screen.
+                if (gestures.move(dx, dy)) break;
+                mouse.x = std::clamp(mouse.x + dx, 0.f, io.DisplaySize.x-1);
+                mouse.y = std::clamp(mouse.y + dy, 0.f, io.DisplaySize.y-1);
                 io.AddMousePosEvent(mouse.x, mouse.y);
                 break;
-            case Signal::Click: io.AddMouseButtonEvent(code, value != 0); break;
-            case Signal::Wheel: io.AddMouseWheelEvent(0.f, float(code)); break;
+            }
+            case Signal::Click:
+                if (!gestures.button(code, value != 0, outside()))
+                    io.AddMouseButtonEvent(code, value != 0);
+                break;
+            case Signal::Wheel:
+                if (!gestures.wheel(code, outside())) io.AddMouseWheelEvent(0.f, float(code));
+                break;
             case Signal::Char: io.AddInputCharacter(unsigned(code)); break;
             case Signal::Key:
                 if (auto key = keyboard(code); key != ImGuiKey_None) {
@@ -158,18 +178,9 @@ Overlay::Overlay(std::filesystem::path fonts) : impl(std::make_unique<Impl>()) {
     impl->fonts = std::move(fonts);
 }
 Overlay::~Overlay() = default;
-void Overlay::resetInput() {
-    if (impl->context) {
-        ImGui::SetCurrentContext(impl->context);
-        auto& io = ImGui::GetIO();
-        io.ClearEventsQueue();
-        io.ClearInputKeys();
-        io.ClearInputMouse();
-    }
-}
 
 editor::Action Overlay::draw(Renderer& renderer, const Settings& cfg, std::span<const Signal> events,
-                             editor::View& view) {
+                             editor::View& view, CameraMotion& motion) {
     ComPtr<ID3D11Texture2D> buffer;
     ComPtr<ID3D11RenderTargetView> target;
     if (!renderer.swap || !renderer.device || !renderer.context ||
@@ -190,7 +201,10 @@ editor::Action Overlay::draw(Renderer& renderer, const Settings& cfg, std::span<
     io.DeltaTime = std::clamp(std::chrono::duration<float>(now-impl->last).count(), .001f, .10f);
     impl->last = now;
     io.DisplaySize = {float(desc.Width), float(desc.Height)};
-    impl->input(io, events, cfg);
+    impl->input(io, events, cfg, view.orbitAvailable);
+    motion = impl->gestures.take();
+    view.orbitActive = impl->gestures.dragging();
+    io.MouseDrawCursor = !view.orbitActive;
     ImGui_ImplDX11_NewFrame();
     ImGui::NewFrame();
     if (std::ranges::any_of(events, [](const Signal& s){ return s.type == Signal::Toggle; })) {

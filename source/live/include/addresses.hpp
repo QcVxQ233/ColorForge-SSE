@@ -6,6 +6,7 @@
 #include <unordered_map>
 
 namespace cf {
+using Resolve = std::uintptr_t (*)(std::uint64_t se, std::uint64_t ae);
 inline constexpr std::uint32_t se1597 = 0x01050610, skse2020 = 0x02000140;
 inline constexpr std::string_view databaseName = "version-1-5-97-0.bin";
 class Addresses {

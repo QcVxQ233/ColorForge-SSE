@@ -1,4 +1,5 @@
 #include "runtime.hpp"
+#include "../scene/camera.hpp"
 #include "overlay.hpp"
 #include "textures.hpp"
 #include <algorithm>
@@ -77,6 +78,7 @@ struct Runtime::Impl {
     Clock::time_point nextScan{};
     Wardrobe looks;
     scene::Scene scene;
+    camera::Orbit orbit;
     Overlay overlay;
     Textures textures;
     gpu::Baker baker;
@@ -87,6 +89,7 @@ struct Runtime::Impl {
     std::string status;
 
     void close(bool commit, bool reopening = false) {
+        orbit.end();
         if (commit) commit = input.finishEdit();
         else if (!reopening) input.close();
         for (auto& slot : slots) {
@@ -178,6 +181,7 @@ struct Runtime::Impl {
         view.style = looks.current();
         view.textures = textures.names();
         view.chinese = cfg.chinese;
+        view.orbitAvailable = orbit.available();
         view.dirty = looks.dirty();
         view.saving = saveRequested;
         view.comparing = looks.comparison();
@@ -208,7 +212,9 @@ struct Runtime::Impl {
             view.basePreview = preview(view.style.base, current.base, 0);
             view.normalPreview = preview(view.style.normal, current.normal, 1);
         }
-        auto action = overlay.draw(renderer, cfg, events, view);
+        CameraMotion motion{};
+        auto action = overlay.draw(renderer, cfg, events, view, motion);
+        orbit.queue(motion);
         cfg.chinese = view.chinese;
         if (action != Action::None) {
             status.clear();
@@ -300,10 +306,17 @@ struct Runtime::Impl {
 Runtime::Runtime(Settings s, std::filesystem::path data) : impl(std::make_unique<Impl>(s,data)) {}
 Runtime::~Runtime() = default;
 bool Runtime::initialize(Resolve resolve, std::uint32_t version, std::string& error) {
-    return impl->scene.initialize(resolve, version, error);
+    if (!impl->scene.initialize(resolve, version, error)) return false;
+    if (!impl->orbit.bind(resolve, version)) {
+        error = "Player camera unavailable.";
+        return false;
+    }
+    return true;
 }
 void Runtime::session(bool playing, Looks saved) {
     std::lock_guard lock(impl->guard);
+    // A newly loaded world can reuse the old singleton and camera state.
+    impl->orbit.forget();
     impl->resetSession(playing, std::move(saved));
 }
 void Runtime::revert() {
@@ -314,8 +327,14 @@ void Runtime::revert() {
 Runtime::Session Runtime::suspend() {
     std::lock_guard lock(impl->guard);
     Session previous{impl->playing.load(), impl->looks.committed()};
+    // SKSE sends PreLoadGame while the outgoing world still owns its camera.
+    impl->orbit.sync(false);
     impl->resetSession(false);
     return previous;
+}
+void Runtime::beforeSave() {
+    std::lock_guard lock(impl->guard);
+    impl->orbit.beforeSave();
 }
 void Runtime::save(skse::Serialization& stream) {
     std::lock_guard lock(impl->guard);
@@ -344,11 +363,14 @@ bool Runtime::frame(Renderer& renderer) {
         }
         if (Clock::now() >= r.nextScan) r.scan = true;
     }
-    return r.scan || r.clearScene;
+    return r.scan || r.clearScene || r.looks.editing();
 }
 void Runtime::sync() {
     auto& r = *impl;
     std::lock_guard lock(r.guard);
+    // Orbit needs an update each game tick, but a pure camera move shouldn't
+    // scan the skeleton, rebuild the list or upload a single texture.
+    const bool inspect = r.scan || r.clearScene || !r.looks.editing();
     r.scan = false;
     if (r.clearScene || (!r.looks.editing() && r.looks.committed().empty())) {
         r.scene.clear();
@@ -357,10 +379,12 @@ void Runtime::sync() {
         r.looks.update({});
         r.clearScene = false;
     }
-    if (!r.playing || (!r.looks.editing() && r.looks.committed().empty())) return;
-    r.inspect();
-    r.apply();
-    r.nextScan = Clock::now() + std::chrono::milliseconds(400);
+    if (inspect && r.playing && (r.looks.editing() || !r.looks.committed().empty())) {
+        r.inspect();
+        r.apply();
+        r.nextScan = Clock::now() + std::chrono::milliseconds(400);
+    }
+    r.orbit.sync(r.playing && r.looks.editing() && r.input.capturing());
 }
 void Runtime::abort() {
     std::lock_guard lock(impl->guard);

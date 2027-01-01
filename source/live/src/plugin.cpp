@@ -65,12 +65,12 @@ void inputDispatch(void* dispatcher, Input* const* events) noexcept {
     bool consumed = false;
     InputPacket packet;
     try {
-        if (p.active && events) {
+        if (p.active) {
             auto* menu = *p.menu;
             const bool gameplay = menu && !menu->busy() && p.renderer->device &&
                 p.renderer->context && p.renderer->swap && p.renderer->window &&
                 p.renderer->window == GetForegroundWindow();
-            consumed = p.runtime.input(*events, gameplay, &packet);
+            consumed = p.runtime.input(events ? *events : nullptr, gameplay, &packet);
         }
     } catch (...) { p.runtime.abort(); }
     Input* forwarded = consumed ? packet.forward(*events) : nullptr;
@@ -102,6 +102,10 @@ void endFrame(U32 timer) noexcept {
         return;
     }
     try {
+        // Some window modes stop dispatching input immediately on Alt-Tab,
+        // while frames are still being presented and a button is held.
+        if (!p.renderer->window || p.renderer->window != GetForegroundWindow())
+            p.runtime.input(nullptr, false);
         if (p.runtime.frame(*p.renderer) && !p.scheduled.exchange(true)) {
             auto* job = new (std::nothrow) MainTask;
             if (job) p.jobs->add(job);
@@ -166,6 +170,9 @@ void message(Message* m) noexcept {
         case dataLoaded:
             p.active = true;
             log("Ready. Load a save or start a new game to use ColorForge Live.");
+            break;
+        case saveGame:
+            p.runtime.beforeSave();
             break;
         case preLoadGame:
             p.previous = p.runtime.suspend();
@@ -272,7 +279,7 @@ bool install(const Interface* s) {
 
 extern "C" __declspec(dllexport) bool SKSEPlugin_Query(const cf::skse::Interface* skse, cf::skse::Info* info) noexcept {
     if (!info) return false;
-    *info = {1, "ColorForgeLive", 1};
+    *info = {1, "ColorForgeLive", 2};
     return cf::compatible(skse);
 }
 

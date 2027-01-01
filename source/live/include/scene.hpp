@@ -1,9 +1,9 @@
 #pragma once
+#include "addresses.hpp"
 #include "gpu.hpp"
 #include <vector>
 
 namespace cf {
-using Resolve = std::uintptr_t (*)(std::uint64_t se, std::uint64_t ae);
 namespace scene {
 struct Target {
     Part part;

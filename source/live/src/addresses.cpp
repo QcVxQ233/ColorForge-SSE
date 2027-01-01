@@ -36,8 +36,10 @@ struct Input {
 bool Addresses::parse(std::span<const std::byte> data) {
     values.clear();
     constexpr std::array ids{
-        11045u, 66859u, 67315u, 67819u, 67847u, 68835u, 69335u, 75458u, 75459u,
-        75461u, 98893u, 98897u, 514178u, 517014u, 523939u, 524907u, 527752u, 528103u};
+        11045u, 12193u, 66859u, 67315u, 67819u, 67847u, 68835u, 69335u, 75458u, 75459u,
+        75461u, 98893u, 98897u, 514178u, 514642u, 517014u, 523939u, 524557u, 524907u,
+        527752u, 528103u};
+    static_assert(std::is_sorted(ids.begin(), ids.end()));
     Input in{data};
     if (in.read() != 1 || in.read() != 1 || in.read() != 5 || in.read() != 97 || in.read() != 0)
         return false;

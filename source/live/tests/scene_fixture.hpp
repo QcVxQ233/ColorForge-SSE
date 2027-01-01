@@ -32,7 +32,7 @@ Type textureSetBase{"BSTextureSet", nullptr};
 Type textureSetDerived{"BSShaderTextureSet", &textureSetBase};
 Type other{"NiNode", nullptr};
 bool badSet{};
-Player player{playerTable.data(), {}, nullptr, {}, nullptr};
+Player player{playerTable.data(), {}, 1, {}, nullptr, 0.f, {}, nullptr};
 Player* current = &player;
 Biped biped{};
 Biped* gear = &biped;

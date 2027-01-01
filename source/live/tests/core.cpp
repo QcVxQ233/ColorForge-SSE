@@ -109,6 +109,8 @@ void database(const char* path) {
     CHECK(f.read(reinterpret_cast<char*>(bytes.data()), bytes.size()));
     CHECK(a.parse(bytes));
     CHECK(a.offset(517014) == 0x2F26EF8 && a.offset(75461) == 0xD6A2B0);
+    CHECK(a.offset(514642) == 0x02EC59B8 && a.offset(524557) == 0x0301D758);
+    CHECK(a.offset(12193) == 0x1320F0);
     CHECK(a.offset(0) == 0);
     CHECK(a.offset(528103) == 0x03233508);
     bytes[12] = std::byte{98};

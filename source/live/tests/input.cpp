@@ -100,6 +100,29 @@ void openingAndClosing() {
     f.signals({{Signal::Close}});
 }
 
+void closingClick() {
+    for (auto shortcut : {esc, f8}) {
+        Fixture f;
+        auto toggle = press(f8), toggleUp = release(f8);
+        auto close = press(shortcut), closeUp = release(shortcut);
+        auto gameButton = press(3,1), gameUp = release(3,1);
+        auto left = press(0,1), leftHeld = held(0,1), leftUp = release(0,1);
+        auto right = press(1,1), rightUp = release(1,1);
+        auto key = press(w), keyUp = release(w), pad = press(0,2), padUp = release(0,2);
+        f.poll({&gameButton, &toggle, &toggleUp}, {&gameButton});
+        f.signals({{Signal::Toggle}});
+        // No attack if the click happens to follow the shortcut in the same
+        // dispatch. Preserve gameplay releases and unrelated devices in order.
+        f.poll({&close, &key, &left, &pad, &right, &gameUp, &closeUp},
+               {&key, &pad, &gameUp});
+        CHECK(!f.queue.capturing());
+        f.signals({{Signal::Close}});
+        f.poll({&leftHeld, &keyUp, &leftUp, &padUp, &rightUp}, {&keyUp, &padUp});
+        f.poll({&left, &leftUp}, {&left, &leftUp});
+        f.signals({});
+    }
+}
+
 void focusAndButtons() {
     Fixture f;
     f.cfg.toggle = 67;
@@ -131,6 +154,10 @@ void focusAndButtons() {
     f.poll({&toggle}, {});
     f.poll({}, {}, false);
     f.signals({{Signal::Close}});
+    f.poll({&up, &toggle}, {});
+    f.poll({&left, &original}, {&original}, false);
+    f.signals({{Signal::Close}});
+    f.poll({&leftHeld, &leftUp}, {});
 }
 
 void editorSignals() {
@@ -148,6 +175,60 @@ void editorSignals() {
     f.poll({&key, &toggle, &up, &toggleUp}, {});
     f.signals({{Signal::Close}});
     f.poll({&key, &up}, {&key, &up});
+}
+
+void queuePressure() {
+    Fixture f;
+    auto toggle = press(f8), toggleUp = release(f8);
+    auto escape = press(esc), escapeUp = release(esc);
+    auto left = press(0,1), dragging = held(0,1), leftUp = release(0,1);
+    auto key = press(30), keyUp = release(30);
+    Mouse move{};
+    move.type = move.device = 1;
+    auto flood = [&] {
+        move.dx = 1;
+        for (int i = 0; i < 1100; ++i) f.poll({&move}, {});
+    };
+
+    // Preserve the initial pointer position, press, and both release edges.
+    move.dx = 321;
+    f.poll({&toggle, &toggleUp, &move, &left, &key}, {});
+    flood();
+    f.poll({&leftUp, &keyUp}, {});
+    auto events = f.queue.drain();
+    CHECK(f.queue.capturing() && events.size() == 1024);
+    CHECK(events[0].type == Signal::Toggle);
+    CHECK(events[1].type == Signal::Move && events[1].code == 321);
+    CHECK(events[2].type == Signal::Click && events[2].value == 1);
+    CHECK(events[3].type == Signal::Key && events[3].value == 1);
+    const auto& up = events[events.size()-2];
+    CHECK(up.type == Signal::Click && up.code == 0 && up.value == 0);
+    CHECK(events.back().type == Signal::Key && events.back().code == 30 && !events.back().value);
+
+    // Esc, a rapid reopen and loss of focus supersede pending movement.
+    f.poll({&left}, {});
+    flood();
+    f.poll({&escape, &escapeUp}, {});
+    CHECK(!f.queue.capturing());
+    f.poll({&toggle, &toggleUp, &dragging, &leftUp}, {});
+    CHECK(!f.queue.finishEdit());
+    f.signals({{Signal::Toggle}, {Signal::Click,0,0}});
+    f.poll({&left}, {});
+    flood();
+    f.poll({&dragging}, {}, false);
+    f.signals({{Signal::Close}});
+    f.poll({&leftUp}, {});
+
+    // If every slot is a button edge, cancel instead of stranding a drag.
+    f.poll({&toggle, &toggleUp, &left, &key}, {});
+    f.signals({{Signal::Toggle}, {Signal::Click,0,1}, {Signal::Key,30,1}});
+    auto other = press(31), otherUp = release(31);
+    for (int i = 0; i < 512; ++i) f.poll({&other, &otherUp}, {});
+    f.poll({&leftUp}, {});
+    CHECK(!f.queue.capturing() && !f.queue.finishEdit());
+    f.signals({{Signal::Close}});
+    f.poll({&keyUp}, {});
+    f.poll({&left, &leftUp}, {&left, &leftUp});
 }
 
 void finishEdit() {
@@ -263,8 +344,10 @@ void settings() {
 
 int main() try {
     openingAndClosing();
+    closingClick();
     focusAndButtons();
     editorSignals();
+    queuePressure();
     finishEdit();
     mixedPackets();
     settings();

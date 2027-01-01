@@ -7,7 +7,7 @@ namespace cf::skse {
 using U32 = std::uint32_t;
 using Handle = U32;
 enum : U32 { serialization = 3, tasks = 4, messaging = 5, trampoline = 7 };
-enum : U32 { postLoad = 0, preLoadGame = 2, postLoadGame = 3, newGame = 7, dataLoaded = 8 };
+enum : U32 { postLoad = 0, preLoadGame = 2, postLoadGame = 3, saveGame = 4, newGame = 7, dataLoaded = 8 };
 struct Info {
     U32 version;
     const char* name;

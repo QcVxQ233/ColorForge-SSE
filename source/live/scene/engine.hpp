@@ -136,9 +136,12 @@ struct Npc {
 };
 struct Player {
     VTable table;
-    byte reference[0x38];
+    byte reference[0x20];
+    uint32_t handleRefCount;
+    byte interfaces[0x14];
     Form* baseObject;
-    byte actor[0x1A8];
+    float pitch;
+    byte actor[0x1A4];
     Race* race;
 };
 
@@ -153,7 +156,9 @@ static_assert(offsetof(Geometry, shader) == 0x128 && offsetof(Node, children) ==
 static_assert(offsetof(Form, type) == 0x1A && offsetof(Armor, fullName) == 0x38);
 static_assert(offsetof(Biped, armor) == 0x10 && sizeof(Slot) == 0x78);
 static_assert(offsetof(Slot, partClone) == 0x20);
-static_assert(offsetof(Player, baseObject) == 0x40 && offsetof(Player, race) == 0x1F0);
+static_assert(offsetof(Player, handleRefCount) == 0x28);
+static_assert(offsetof(Player, baseObject) == 0x40 && offsetof(Player, pitch) == 0x48);
+static_assert(offsetof(Player, race) == 0x1F0);
 static_assert(offsetof(Npc, skin) == 0x108 && offsetof(Npc, race) == 0x158);
 static_assert(offsetof(Race, skin) == 0x58);
 

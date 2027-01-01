@@ -67,6 +67,48 @@ bool drawn(std::uintptr_t texture)
     return false;
 }
 
+// Footer labels are drawn directly. Check the rendered glyphs above Compare,
+// including the last instruction, to catch clipping with the bundled fonts.
+bool hintGlyph(ImWchar c)
+{
+    const auto* glyph = ImGui::GetIO().Fonts->Fonts[0]->FindGlyphNoFallback(c);
+    const auto compare = item("##compare");
+    for (const auto& v : ImGui::FindWindowByName("###ColorForge")->DrawList->VtxBuffer)
+        if (glyph && v.pos.y > compare.Min.y - compare.GetHeight() && v.pos.y < compare.Min.y &&
+            v.uv.x == glyph->U0 && v.uv.y == glyph->V0) return true;
+    return false;
+}
+
+void cameraHints(View view, bool chinese)
+{
+    view.chinese = chinese;
+    frame(view);
+    check(hintGlyph(chinese ? U'称' : 'h'), "third-person guidance");
+    const auto pos = item("##compare").Min;
+    view.orbitAvailable = true;
+    frame(view);
+    check(hintGlyph(chinese ? U'拖' : 'D') && hintGlyph(chinese ? U'轮' : 'z') &&
+          hintGlyph(chinese ? U'位' : 'M'), "orbit, zoom and reset instructions");
+    view.orbitActive = true;
+    frame(view);
+    check(hintGlyph(chinese ? U'松' : 'R'), "release guidance while orbiting");
+    view.status = "Error!";
+    view.error = true;
+    frame(view);
+    check(hintGlyph('!') && !hintGlyph(chinese ? U'松' : 'R'), "errors take priority");
+    view.status = {};
+    view.error = false;
+    view.saving = true;
+    frame(view);
+    check(hintGlyph(chinese ? U'正' : 'A'), "applying takes priority");
+    view.saving = view.orbitActive = false;
+    view.dirty = true;
+    frame(view);
+    check(hintGlyph(chinese ? U'档' : 'g'), "game save reminder");
+    const auto after = item("##compare").Min;
+    check(pos.x == after.x && pos.y == after.y, "hints moved the controls");
+}
+
 void loadFonts(ImFontAtlas& atlas, const std::string& directory)
 {
     auto* regular = atlas.AddFontFromFileTTF((directory + "/UI.otf").c_str(), 22, nullptr,
@@ -137,6 +179,16 @@ int main(int argc, char** argv)
     view.parts = parts;
     view.selected = 0;
     view.hasChinese = true;
+    if (argc > 1) {
+        for (const float scale : {1.f, 14.f / 22.f}) {
+            io.DisplaySize = scale == 1.f ? ImVec2{1920, 1080} : ImVec2{1280, 720};
+            io.FontGlobalScale = scale;
+            cameraHints(view, false);
+            cameraHints(view, true);
+        }
+        io.DisplaySize = {1920, 1080};
+        io.FontGlobalScale = 1.f;
+    }
     frame(view);
     check(ImGui::GetDrawData()->TotalVtxCount > 500, "empty drawing");
     check(click(view, "##save") == Action::None, "clean save should be disabled");

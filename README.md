@@ -1,16 +1,18 @@
 # ColorForge SSE
 
-## 游戏内版 · ColorForge Live 0.1.0
+## 游戏内版 · ColorForge Live 0.1.1
 
-[下载 SE 1.5.97 游戏内插件](./ColorForge-Live-0.1.0-SE-1.5.97.zip) · [界面预览](./source/live/preview.png) · [安装、配置与源码](./source/live/README.md)
+[下载 SE 1.5.97 游戏内插件](./ColorForge-Live-0.1.1-SE-1.5.97.zip) · [界面预览](./source/live/preview.png) · [安装、配置与源码](./source/live/README.md)
 
 用 MO2 安装并启用 ZIP，照常经 **SKSE64 2.0.20** 启动 **Skyrim SE 1.5.97**。需安装 **Address Library SE 1.5.x**。读档后切到第三人称，穿上服装并按 **F8**，即可给玩家装备的部件染色、切换材质、替换底色和法线、调整质感。点击「保存」后再进行游戏存档。无需运行 ColorForge.exe。
 
-**试用版**经过离屏渲染和模拟装备测试，尚未完成 Skyrim 实机验证。建议先在独立存档试用。仅支持常规光照装备，跳过 True PBR。
+**面板打开时**，在面板外按住左键拖动可环绕角色、上下调整视角。滚轮向上拉近、向下拉远。单击中键恢复原视角，保留当前配色。关闭面板也会恢复视角。角色实际朝向保持不变。
 
-[Download the in-game plugin](./ColorForge-Live-0.1.0-SE-1.5.97.zip) · [English quick start](./source/live/README.md#english)
+**试用版**经过离屏渲染和模拟装备、相机测试，尚未完成 Skyrim 实机验证。建议先在独立存档试用。仅支持常规光照装备，跳过 True PBR。
 
-Install the ZIP in MO2. Launch **Skyrim SE 1.5.97** through **SKSE64 2.0.20** with **Address Library SE**. In third person, press **F8** to edit dyes, materials, textures and surface detail on the player's outfit. Click Save, then save the game. This preview has been tested with offscreen D3D11 and simulated equipment. In-game verification is pending.
+[Download the in-game plugin](./ColorForge-Live-0.1.1-SE-1.5.97.zip) · [English quick start](./source/live/README.md#english)
+
+Install the ZIP in MO2. Launch **Skyrim SE 1.5.97** through **SKSE64 2.0.20** with **Address Library SE**. In third person, press **F8** to edit dyes, materials, textures and surface detail on the player's outfit. Outside the panel, left-drag to orbit and tilt, scroll to zoom and middle-click to restore the view. Click Save, then save the game. This preview has been tested with offscreen D3D11 and simulated equipment and camera states. In-game verification is pending.
 
 ## 桌面版 · ColorForge SSE 0.2
 

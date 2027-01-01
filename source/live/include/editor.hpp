@@ -14,6 +14,7 @@ struct View {
     std::string_view status;
     bool error=false;
     std::uintptr_t basePreview=0, normalPreview=0;
+    bool orbitAvailable=false, orbitActive=false;
 };
 Action draw(View& view);
 const char* glyphs(); // extra Chinese glyphs

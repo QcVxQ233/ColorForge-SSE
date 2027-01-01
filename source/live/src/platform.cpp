@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <utility>
 #include <fstream>
+#include <iterator>
 #include <shlobj.h>
 
 namespace cf {
@@ -92,10 +93,26 @@ InputPacket::~InputPacket() {
 // The queue keeps only primitive values. Input objects expire after dispatch.
 bool InputQueue::poll(Input* head, const Settings& cfg, bool canOpen, InputPacket* packet) {
     std::lock_guard guard(lock);
-    if (!canOpen && open) {
+    bool closedHere = false;
+    auto cancel = [&] {
+        closedHere = true;
         open = false;
         events = {{Signal::Close}};
-    }
+    };
+    if (!canOpen && open) cancel();
+    auto enqueue = [&](Signal signal) {
+        if (events.size() >= 1024) {
+            // A missing edge could leave a button held indefinitely. Sacrifice a
+            // motion sample first, or cancel if the queue has no room for edges.
+            if (signal.type != Signal::Click && signal.type != Signal::Key) return;
+            auto expendable = std::find_if(events.rbegin(), events.rend(), [](const Signal& s) {
+                return s.type == Signal::Move || s.type == Signal::Wheel;
+            });
+            if (expendable == events.rend()) return cancel();
+            events.erase(std::prev(expendable.base()));
+        }
+        events.push_back(signal);
+    };
     bool filtered = false;
     Input* previous = nullptr;
     for (auto e=head; e; e=e->next) {
@@ -109,36 +126,42 @@ bool InputQueue::poll(Input* head, const Settings& cfg, bool canOpen, InputPacke
             const bool shortcut = e->device == 0 && (code == cfg.toggle || code == 1);
             const bool toggle = canOpen && start && shortcut && (open || code == cfg.toggle);
             if (toggle) {
-                open = !open;
-                events = {{open ? Signal::Toggle : Signal::Close}};
+                if (open) cancel();
+                else {
+                    open = true;
+                    events = {{Signal::Toggle}};
+                }
             }
 
             // A release belongs to whoever received the press, even across Esc,
             // a menu, or a UI close. A fresh press recovers from a lost key-up.
             const auto id = (std::uint64_t(e->device) << 32) | b->code;
             auto it = std::find(capturedButtons.begin(), capturedButtons.end(), id);
-            const bool owned = start ? (open || toggle) : it != capturedButtons.end();
+            // Esc/F8 can precede a simultaneous click in this packet. Keep that
+            // click and its eventual release from becoming a gameplay attack.
+            const bool closingClick = closedHere && e->device == 1 && b->code < 5;
+            const bool owned = start ? (open || toggle || closingClick) : it != capturedButtons.end();
             if (down && owned) {
                 if (it == capturedButtons.end()) capturedButtons.push_back(id);
             } else if (it != capturedButtons.end()) capturedButtons.erase(it);
 
             // Suppress gameplay repeats without turning a held attack into a UI click.
             consume = owned || (open && down);
-            if (owned && open && !shortcut && events.size() < 1024 && (start || !down)) {
-                if (e->device == 0) events.push_back({Signal::Key, code, down});
+            if (owned && open && !shortcut && (start || !down)) {
+                if (e->device == 0) enqueue({Signal::Key, code, down});
                 else if (e->device == 1) {
-                    if (code >= 0 && code < 5) events.push_back({Signal::Click, code, down});
-                    if (down && wheel) events.push_back({Signal::Wheel, code == 8 ? 1 : -1});
+                    if (code >= 0 && code < 5) enqueue({Signal::Click, code, down});
+                    if (down && wheel) enqueue({Signal::Wheel, code == 8 ? 1 : -1});
                 }
             }
-        } else if (open && events.size() < 1024) {
+        } else if (open) {
             if (e->type == 1 && e->device == 1) {
                 auto* mouse = static_cast<Mouse*>(e);
-                events.push_back({Signal::Move, mouse->dx, mouse->dy});
+                enqueue({Signal::Move, mouse->dx, mouse->dy});
             } else if (e->type == 2) {
                 struct Character : Input { std::uint32_t character; };
                 auto ch = static_cast<Character*>(e)->character;
-                if (ch >= 32 && ch <= 126) events.push_back({Signal::Char, int(ch)});
+                if (ch >= 32 && ch <= 126) enqueue({Signal::Char, int(ch)});
             }
         }
         if (consume) {

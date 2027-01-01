@@ -19,7 +19,7 @@ int main() {
     skse::Interface s{skse2020, se1597, 0, 0, nullptr, nullptr};
     CHECK(!query(nullptr, &info) && !query(&s, nullptr) && !load(nullptr));
     CHECK(query(&s, &info));
-    CHECK(info.version == 1 && info.pluginVersion && std::strcmp(info.name, "ColorForgeLive") == 0);
+    CHECK(info.version == 1 && info.pluginVersion == 2 && std::strcmp(info.name, "ColorForgeLive") == 0);
     CHECK(!load(&s));
     s.runtimeVersion = 0x01064920;
     CHECK(!query(&s, &info) && !load(&s));
