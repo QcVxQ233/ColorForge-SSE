@@ -1,4 +1,12 @@
-# ColorForge SSE 0.2
+# ColorForge SSE
+
+## 游戏内插件 · In-game plugin
+
+[ColorForge Live](./live/) 为 Skyrim SE 1.5.97 和 SKSE64 2.0.20 提供 C++20 游戏内编辑器。[安装与构建说明](./live/README.md) · [预览图](./live/preview.png)
+
+[ColorForge Live](./live/) is the native C++20 editor for Skyrim SE 1.5.97 and SKSE64 2.0.20. [Build and test guide](./live/README.md#build)
+
+## 桌面版 · Desktop 0.2
 
 | 语言 / Edition | 源码 / Source | 构建说明 / Build instructions |
 | --- | --- | --- |

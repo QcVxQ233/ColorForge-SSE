@@ -1,3 +1,4 @@
 059e3a9a7004f66655bbc337f71e0ade736a446363f72b5005b1b72bc5edf82c  ColorForge-SSE-0.2-zh-CN-win-x64.zip
 7b5cdc9d96ea2a7d36afdf5ea11325465145aac18c0a20c2e06f0d9d3bee32e1  ColorForge-SSE-0.2-en-win-x64.zip
 83b5643720e4ccaf63d6d7fea8c517197ce0920c7c4ee61c7c82db5eb9c3e52e  colorforge-sse-0.2.zip
+9f0cbe8a6fe6985d72e57b777d865f6b580dbfa85ca57616eed8752c8646ddec  ColorForge-Live-0.1.0-SE-1.5.97.zip

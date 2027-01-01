@@ -1,4 +1,18 @@
-# ColorForge SSE 0.2
+# ColorForge SSE
+
+## 游戏内版 · ColorForge Live 0.1.0
+
+[下载 SE 1.5.97 游戏内插件](./ColorForge-Live-0.1.0-SE-1.5.97.zip) · [界面预览](./source/live/preview.png) · [安装、配置与源码](./source/live/README.md)
+
+用 MO2 安装并启用 ZIP，照常经 **SKSE64 2.0.20** 启动 **Skyrim SE 1.5.97**。需安装 **Address Library SE 1.5.x**。读档后切到第三人称，穿上服装并按 **F8**，即可给玩家装备的部件染色、切换材质、替换底色和法线、调整质感。点击「保存」后再进行游戏存档。无需运行 ColorForge.exe。
+
+**试用版**经过离屏渲染和模拟装备测试，尚未完成 Skyrim 实机验证。建议先在独立存档试用。仅支持常规光照装备，跳过 True PBR。
+
+[Download the in-game plugin](./ColorForge-Live-0.1.0-SE-1.5.97.zip) · [English quick start](./source/live/README.md#english)
+
+Install the ZIP in MO2. Launch **Skyrim SE 1.5.97** through **SKSE64 2.0.20** with **Address Library SE**. In third person, press **F8** to edit dyes, materials, textures and surface detail on the player's outfit. Click Save, then save the game. This preview has been tested with offscreen D3D11 and simulated equipment. In-game verification is pending.
+
+## 桌面版 · ColorForge SSE 0.2
 
 **Skyrim SE / AE 服装补色助手 · Outfit recoloring and material editor**  
 Windows x64 · 简体中文 / English · BodySlide · JSON / MCP
@@ -10,10 +24,10 @@ Windows x64 · 简体中文 / English · BodySlide · JSON / MCP
 | [ColorForge-SSE-0.2-zh-CN-win-x64.zip](./ColorForge-SSE-0.2-zh-CN-win-x64.zip) | 中文便携版 · Simplified Chinese |
 | [ColorForge-SSE-0.2-en-win-x64.zip](./ColorForge-SSE-0.2-en-win-x64.zip) | 英文便携版 · English |
 | [colorforge-sse-0.2.zip](./colorforge-sse-0.2.zip) | 可选 AI 调用技能 · Optional AI skill |
-| [SHA256SUMS.txt](./SHA256SUMS.txt) | 三个压缩包的 SHA-256 校验值 · Checksums for all three archives |
+| [SHA256SUMS.txt](./SHA256SUMS.txt) | 全部压缩包的 SHA-256 校验值 · Checksums for all archives |
 
 <a id="zh"></a>
-## 中文使用说明
+## 桌面版中文使用说明
 
 ColorForge 可以从配套的 GLB 或 glTF 中找出服装 Mod 缺少的配色。手里只有原 Mod 时，可以从全白示意或服装原色开始，分别调整布料、皮革、金属和装饰。多套颜色共用一组 BodySlide 工程，换体型时只需批量构建一次。
 
@@ -44,7 +58,7 @@ ColorForge 可以从配套的 GLB 或 glTF 中找出服装 Mod 缺少的配色�
 可选的 SAM 染色资源需要 Screen Archer Menu 和 RaceMenu。游戏内使用 True PBR 需要 Community Shaders 及 True PBR。预览光照为近似效果，穿戴、物理和透明材质需在游戏内确认。详细步骤见 `ColorForge\使用说明.txt`。
 
 <a id="en"></a>
-## English guide
+## Desktop guide
 
 ColorForge finds colors missing from a Skyrim SE or AE outfit mod by reading matching GLB or glTF files. With just the mod, start from a white design or the original colors and edit fabric, leather, metal and trim separately. All variants share one set of BodySlide projects, so one batch build updates every color.
 

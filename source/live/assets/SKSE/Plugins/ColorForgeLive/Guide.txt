@@ -1,0 +1,32 @@
+ColorForge Live 0.1.0   /   Skyrim SE 1.5.97
+
+游戏内试用版 · 首次使用请另存一份游戏进度。
+
+1. 需要 Windows x64、SkyrimSE.exe 1.5.97.0、SKSE64 2.0.20 和 Address Library SE 1.5.x。
+   检查 Data\SKSE\Plugins\version-1-5-97-0.bin 是否存在。
+2. 用 MO2 安装整份压缩包并启用，照常通过 SKSE 进入游戏。没有 ESP，无需运行 ColorForge.exe。
+3. 读档后切到第三人称，穿好服装并关闭菜单。按 F8 打开面板，选部件后即可预览。
+   游戏继续运行，请在安全地点调整。按住对比看原貌。还原仅重置当前部件。
+4. 点击保存会应用所有修改。接着在游戏里存档，外观才会写进配套的 .skse 文件。
+   Esc、F8 和 × 取消本次编辑。若需恢复原貌，请还原后点击保存并再次存档。
+5. 在 Data\textures\ColorForge\Live 放入 PNG 或 DDS 后刷新列表。推荐 1K 或 2K。
+   法线图可命名为“底图名_n”。保留褶皱会沿用明暗，直接替换会保留服装原有透明度。
+6. 适用于玩家第三人称的常规光照服装部件。同款装备共用外观。跳过皮肤、头发和 True PBR。
+   语言、快捷键和缩放请修改 Data\SKSE\Plugins\ColorForgeLive.ini 并重启游戏。
+   日志在“文档\My Games\Skyrim Special Edition\SKSE\ColorForgeLive.log”。
+
+English   /   Preview build. Use a separate game save for the first test.
+
+1. Use Windows x64, Skyrim SE 1.5.97.0, SKSE64 2.0.20 and Address Library SE 1.5.x.
+   Check for Data\SKSE\Plugins\version-1-5-97-0.bin.
+2. Install this archive with MO2. Enable it and launch Skyrim through SKSE as usual.
+   There is no ESP or ColorForge launcher. Set Language=en in the INI for English.
+3. Equip an outfit in third person, close other menus and press F8. Select a part.
+   The world keeps running. Hold Compare for the original appearance. Reset affects one part.
+4. Click Save to apply all edits, then make a game save to persist them in the .skse co-save.
+   Esc, F8 or × cancels the current session. To remove a look, Reset, Save and save the game.
+5. Add loose PNG or DDS files to Data\textures\ColorForge\Live and click Refresh.
+   Try 1K or 2K textures with a matching _n normal. Replace keeps the original coverage.
+6. Only supported third-person player outfits are edited. Identical copies share the look.
+   Skin, hair and True PBR are excluded. Configure Data\SKSE\Plugins\ColorForgeLive.ini.
+   Log file in Documents\My Games\Skyrim Special Edition\SKSE\ColorForgeLive.log.
